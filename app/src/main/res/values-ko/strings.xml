@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FirmPulse</string>
+
+    <!-- 내비게이션 및 헤더 -->
+    <string name="tab_home">홈</string>
+    <string name="tab_devices">기기</string>
+    <string name="tab_activity">활동</string>
+    <string name="tab_tools">도구</string>
+    <string name="tab_settings">설정</string>
+    <string name="state_selected">선택됨</string>
+    <string name="cd_notification_settings">알림 설정</string>
+    <string name="status_idle">테스트 빌드, 한눈에 보기</string>
+    <string name="status_updated">%1$s 업데이트 · 소스 %2$d/2</string>
+    <string name="status_viewing_saved">저장된 조회 기록을 보는 중입니다. 최신 결과를 보려면 새로고침하세요.</string>
+    <string name="status_checking_device">%1$s / %2$s 확인 중…</string>
+    <string name="status_check_complete">확인 완료 · %1$s / %2$s</string>
+    <string name="status_checking_saved_devices">저장된 기기 확인 중…</string>
+    <string name="status_checking_progress">%2$d개 중 %1$d번째 확인 중: %3$s / %4$s</string>
+    <string name="status_saved_checks_complete">저장된 기기 확인 완료</string>
+    <string name="status_comparing_regions">지역 코드 비교 중…</string>
+    <string name="status_comparing_progress">%2$d개 중 %1$d번째 비교 중: %3$s</string>
+    <string name="status_could_not_finish">완료하지 못했습니다. 다시 시도하세요.</string>
+    <string name="status_looking_for_names">기기에서 빌드 이름 검색 중…</string>
+    <string name="status_search_progress">후보 %1$d개 확인 · %2$d개 일치</string>
+    <string name="status_checking_support">삼성 보안 지원 목록 확인 중…</string>
+    <string name="status_saving_file">파일 저장 중…</string>
+    <string name="status_reading_saved_devices">저장된 기기 불러오는 중…</string>
+    <string name="progress_checking_test_list">삼성 테스트 목록 확인 중…</string>
+    <string name="progress_reading_release_notes">릴리즈 노트 읽는 중…</string>
+    <string name="progress_looking_for_test_names">기기에서 테스트 빌드 이름 찾는 중…</string>
+
+    <!-- 기기 선택 및 S 시리즈 안내 -->
+    <string name="selector_choose_phone">삼성 휴대폰 선택</string>
+    <string name="selector_enter_codes">모델명과 지역 코드를 입력하세요</string>
+    <string name="cd_change_model_region">모델 및 지역 변경</string>
+    <string name="s_series_title">S 시리즈 지원 준비 중</string>
+    <string name="s_series_message">잠시만 기다려 주세요. 현재 S 시리즈의 테스트 및 베타 결과는 아직 완전히 정확하지 않을 수 있습니다.</string>
+
+    <!-- 홈 -->
+    <string name="pill_test_builds">테스트 빌드</string>
+    <string name="pill_beta_style_build">베타 스타일 빌드</string>
+    <string name="pill_latest_available">최신 출시 버전</string>
+    <string name="home_empty_title">삼성의 테스트 빌드를 한눈에</string>
+    <string name="home_empty_subtitle">모델명과 지역 코드를 선택하여 시작하세요.</string>
+    <string name="action_choose_phone">기기 선택</string>
+    <string name="action_check_again">다시 확인</string>
+    <string name="action_change_phone">기기 변경</string>
+    <string name="action_save_device">기기 저장</string>
+    <string name="home_recent_changes">최근 변경 사항</string>
+    <string name="home_view_activity">활동 보기</string>
+
+    <!-- 테스트 카드 -->
+    <string name="cd_share_test_card">테스트 빌드 카드 공유</string>
+    <string name="cd_share_beta_card">베타 빌드 카드 공유</string>
+    <string name="cd_share_released_card">최신 출시 버전 카드 공유</string>
+    <string name="cd_about_result">이 결과 정보</string>
+    <string name="dialog_test_result_title">테스트 결과</string>
+    <string name="dialog_test_result_body">%1$s\n\n%2$d개의 이름은 숨김 상태로 남아 있습니다. 확인된 항목 중 %3$d개는 이미 출시된 버전입니다. 테스트 목록 항목은 공개 베타나 배포 일정을 확정하지 않습니다.</string>
+    <string name="test_check_failed">테스트 빌드를 확인할 수 없음</string>
+    <string name="test_latest_unavailable">최신 테스트 이름 확인 불가</string>
+    <string name="test_listed_latest">삼성 최신 테스트로 등록됨</string>
+    <string name="test_status_unconfirmed">최신 여부 미확인</string>
+    <string name="test_android_listed">Android %1$s · 삼성 제공</string>
+    <plurals name="entries_count">
+        <item quantity="other">%1$d개 항목</item>
+    </plurals>
+    <string name="test_counts_summary">%1$s · 출시됨 %2$d · 확인됨 %3$d</string>
+    <string name="action_explore_test_entries">테스트 항목 탐색</string>
+    <string name="action_view_build_details">빌드 상세 보기</string>
+    <string name="beta_availability_unconfirmed">공개 베타 제공 여부 미확인</string>
+    <string name="action_view_beta_build">베타 빌드 보기</string>
+
+    <!-- 테스트 선택 라벨 및 설명 -->
+    <string name="choice_beta_style">베타 스타일 빌드</string>
+    <string name="choice_in_testing">테스트 중</string>
+    <string name="choice_test_candidate">테스트 후보</string>
+    <string name="choice_not_identified">테스트 빌드 미확인</string>
+    <string name="choice_no_test_data">테스트 데이터 없음</string>
+    <string name="explanation_matches_latest_hash">이 빌드는 삼성의 최신 테스트 식별자와 일치합니다.</string>
+    <string name="explanation_listed_latest">삼성이 최신 테스트 필드에 이 빌드를 등록했습니다.</string>
+    <string name="explanation_found_candidate">테스트 목록에서 발견되었으나 삼성이 최신 테스트 빌드로 지정하지는 않았습니다.</string>
+    <string name="explanation_found_beta">테스트 목록에서 발견되었습니다. 공개 베타 제공 여부 및 최신 여부는 확인되지 않았습니다.</string>
+    <string name="explanation_overlap_released">확인된 항목에 이미 출시된 소프트웨어가 포함되어 있으며, 별도의 테스트 빌드는 아직 확인되지 않았습니다.</string>
+    <string name="explanation_list_unidentified">삼성 테스트 목록은 확인되었으나 현재 빌드 이름은 아직 식별되지 않았습니다.</string>
+    <string name="explanation_no_identifiers">삼성이 이 모델 및 지역에 대한 테스트 식별자를 반환하지 않았습니다.</string>
+
+    <!-- 이전 빌드 안내 -->
+    <string name="older_build_title">이전 빌드 발견</string>
+    <string name="older_build_subtitle">최신 출시 버전보다 이전 빌드로 보입니다. 더 최신 테스트 빌드는 아직 확인되지 않았습니다.</string>
+    <string name="older_build_why">이전 빌드로 판단한 이유</string>
+    <string name="dialog_older_build_title">이전 빌드 안내</string>
+    <string name="dialog_older_build_body">%1$s\n\n빌드 코드의 월 정보는 참고 단서일 뿐 출시일이 아닙니다. 더 최신 숨겨진 테스트 빌드가 존재할 수 있습니다.</string>
+    <string name="older_reason_published">게시일 %1$s; 최신 출시 버전 게시일 %2$s.</string>
+    <string name="older_reason_month">빌드 월: %1$s; 최신 출시 버전: %2$s.</string>
+    <string name="older_reason_revision">동일한 빌드 월 및 소프트웨어 브랜치의 하위 리비전입니다.</string>
+
+    <!-- 최신 출시 카드 및 이 휴대폰 카드 -->
+    <string name="released_check_failed">출시 펌웨어를 확인할 수 없음</string>
+    <string name="released_no_latest">등록된 최신 빌드 없음</string>
+    <string name="released_name_hidden">빌드 이름 숨김</string>
+    <string name="android_version_value">Android %1$s</string>
+    <string name="published_date_line">게시일 %1$s</string>
+    <string name="security_patch_line">보안 패치 %1$s</string>
+    <string name="action_release_notes_full_build">릴리즈 노트 및 전체 빌드</string>
+    <string name="installed_card_title">이 휴대폰 정보</string>
+    <string name="label_android">Android</string>
+    <string name="label_security_patch">보안 패치</string>
+    <string name="value_not_reported">정보 없음</string>
+    <string name="installed_matches_released">출시된 빌드와 일치함</string>
+    <string name="installed_differs_released">등록된 출시 빌드와 다름</string>
+    <string name="action_more_phone_info">휴대폰 상세 정보</string>
+    <string name="dialog_this_phone_title">이 휴대폰</string>
+    <string name="dialog_this_phone_body">모델: %1$s\nAndroid: %2$s\n빌드: %3$s\n보안 패치: %4$s\n모뎀 소프트웨어: %5$s\n\n출시 빌드가 존재하더라도 이 휴대폰의 OTA 업데이트를 보장하지는 않습니다.</string>
+
+    <!-- 오류 메시지 -->
+    <string name="failure_not_found">이 모델 및 지역의 목록을 찾을 수 없습니다. 두 코드를 다시 확인하세요.</string>
+    <string name="failure_http_error">삼성 서버 오류(%1$d)가 반환되었습니다. 다시 시도하거나 다른 네트워크를 사용하세요.</string>
+    <string name="failure_parse_error">삼성 응답을 읽을 수 없습니다. 다시 시도하거나 문제 해결을 위해 보고서를 공유하세요.</string>
+    <string name="failure_network">삼성 서버에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하세요.</string>
+
+    <!-- 기기 탭 -->
+    <string name="section_your_devices">내 기기</string>
+    <string name="action_add_device">기기 추가</string>
+    <string name="devices_empty">저장된 기기가 없습니다. 모델명과 지역 코드를 사용해 휴대폰을 추가하세요.</string>
+    <string name="cd_watch_device">%1$s %2$s 추적</string>
+    <string name="action_watch">추적</string>
+    <string name="pill_released_short">출시됨</string>
+    <string name="pill_test_unknown">테스트 미확인</string>
+    <string name="pill_test_build">테스트: %1$s</string>
+    <string name="checked_time">확인: %1$s</string>
+    <string name="action_open">열기</string>
+    <string name="action_check">확인</string>
+    <string name="action_remove_device">기기 제거</string>
+    <string name="confirm_remove_device_title">%1$s / %2$s 기기를 제거할까요?</string>
+    <string name="confirm_remove_device_message">저장된 조회 기록은 히스토리에 계속 남습니다.</string>
+    <string name="action_check_all_saved">저장된 모든 기기 확인</string>
+    <string name="action_compare_regions">지역 코드 비교</string>
+    <string name="action_watchlist_help">관심 목록 도움말</string>
+    <string name="dialog_watchlist_title">관심 목록</string>
+    <string name="dialog_watchlist_body">스위치로 추적할 기기를 선택합니다. 알림을 받으려면 설정에서 관심 기기 알림을 켜세요.</string>
+
+    <!-- 활동 탭 -->
+    <string name="section_activity">활동</string>
+    <string name="segment_changes">변경 사항</string>
+    <string name="segment_releases">출시 기록</string>
+    <string name="activity_empty">기기를 조회하면 타임라인이 시작됩니다. 여기에 표시되는 날짜는 이 앱이 변경을 감지한 시점입니다.</string>
+    <string name="event_diff_summary">%1$d개 추가 · %2$d개 제거</string>
+    <string name="action_view_change">변경 내용 보기</string>
+    <string name="dialog_firmware_change_title">펌웨어 목록 변경</string>
+    <string name="action_open_saved_checks">저장된 조회 기록 열기 (%1$d)</string>
+    <string name="toast_no_saved_checks">저장된 조회 기록이 없습니다</string>
+    <string name="dialog_saved_checks_title">저장된 조회 기록</string>
+    <string name="event_first_test_saved">첫 테스트 목록 저장됨</string>
+    <string name="event_first_released_saved">첫 출시 목록 저장됨</string>
+    <string name="event_test_changed">삼성 테스트 목록이 변경됨</string>
+    <string name="event_released_changed">출시 펌웨어 목록이 변경됨</string>
+    <string name="event_observed">감지 시각: %1$s</string>
+    <string name="event_added_heading">추가됨 (%1$d):</string>
+    <string name="event_removed_heading">제거됨 (%1$d):</string>
+    <string name="event_test_disclaimer">테스트 목록에 항목이 나타났다고 해서 새 빌드가 확정되거나 배포가 보장되는 것은 아닙니다.</string>
+
+    <!-- 출시 기록 및 보안 업데이트 주기 -->
+    <string name="release_notes_unavailable">릴리즈 노트 없음</string>
+    <string name="pill_released">출시됨</string>
+    <string name="action_view_build">빌드 보기</string>
+    <string name="label_published">게시일</string>
+    <string name="value_not_listed">표시되지 않음</string>
+    <string name="action_whats_changed">변경 내용</string>
+    <string name="dialog_release_notes_title">삼성 릴리즈 노트</string>
+    <string name="release_note_body">%1$s\nAndroid: %2$s\n게시일: %3$s\n보안 패치: %4$s\n\n%5$s</string>
+    <string name="value_no_description">제공된 설명이 없습니다.</string>
+    <string name="action_open_release_notes">삼성 릴리즈 노트 열기</string>
+    <string name="action_check_security_schedule">보안 업데이트 주기 확인</string>
+    <string name="toast_check_release_notes_first">먼저 이 기기의 릴리즈 노트를 확인해 주세요</string>
+    <string name="cadence_unconfirmed">삼성 지원 목록에서 정확히 일치하는 기기를 찾을 수 없습니다. 지원 주기가 확인되지 않았습니다.</string>
+    <string name="cadence_result">%1$s: %2$s 보안 업데이트. 일정은 통신사 및 지역에 따라 달라질 수 있습니다.\n확인: %3$s</string>
+    <string name="cadence_monthly">매월</string>
+    <string name="cadence_quarterly">분기별</string>
+    <string name="cadence_biannual">반기별</string>
+    <string name="dialog_security_schedule_title">보안 업데이트 주기</string>
+
+    <!-- 도구 / 빌드 탐색기 -->
+    <string name="section_build_explorer">빌드 탐색기</string>
+    <string name="action_check_phone_first">먼저 기기를 확인하세요</string>
+    <string name="hint_search_build">빌드 또는 식별자 검색</string>
+    <string name="action_filter_results">결과 필터링</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_hidden">숨김</string>
+    <string name="filter_matched">일치</string>
+    <string name="tools_filtered_summary">%1$s · 일치 %2$d개</string>
+    <string name="action_find_names_locally">기기에서 테스트 빌드 이름 찾기</string>
+    <string name="action_check_known_name">알려진 빌드 이름 확인</string>
+    <string name="pill_already_released">이미 출시됨</string>
+    <string name="pill_name_matched">이름 일치됨</string>
+    <string name="pill_name_hidden">이름 숨김</string>
+    <string name="pill_beta_style">베타 스타일</string>
+    <string name="pill_visible_build">공개 빌드</string>
+    <string name="first_observed_here">최초 감지: %1$s</string>
+    <string name="action_full_entry_details">전체 항목 및 상세 정보</string>
+    <string name="dialog_test_identifier_title">테스트 식별자</string>
+    <string name="dialog_test_identifier_body">%1$s\n\n검증된 빌드 이름이 없습니다. 이 식별자로는 Android 또는 One UI 버전을 알 수 없습니다.</string>
+    <string name="tools_identified_heading">확인됨 · %1$d</string>
+    <string name="action_show_more_identified">확인된 항목 더 보기</string>
+    <string name="tools_hidden_entries_count">숨겨진 항목 %1$d개</string>
+    <string name="action_hide">접기</string>
+    <string name="action_show">펼치기</string>
+    <string name="tools_showing_count">%2$d개 중 %1$d개 표시 중</string>
+    <string name="action_show_30_more">30개 더 보기</string>
+    <string name="tools_no_matching">일치하는 항목 없음</string>
+    <string name="action_export_json_csv">JSON 또는 CSV 내보내기</string>
+    <string name="action_share_result_card">결과 카드 공유</string>
+    <string name="action_share_full_report">전체 보고서 공유</string>
+    <string name="action_open_test_list">삼성 테스트 목록 열기</string>
+
+    <!-- 빌드 상세 -->
+    <string name="dialog_test_build_details">테스트 빌드 상세</string>
+    <string name="dialog_released_build_details">출시 빌드 상세</string>
+    <string name="details_older_build">이전 빌드가 발견되었습니다. 더 최신 테스트 빌드는 아직 확인되지 않았습니다.\n%1$s</string>
+    <string name="details_s_series">S 시리즈 지원 준비 중입니다. 테스트 및 베타 결과가 아직 완전히 정확하지 않을 수 있습니다.</string>
+    <string name="details_test_disclaimer">테스트 목록 항목은 공개 베타나 출시일을 확정하지 않습니다.</string>
+    <string name="details_also_released">이 빌드는 출시된 소프트웨어에도 포함되어 있습니다.</string>
+    <string name="details_samsung_identifier">삼성 식별자: %1$s</string>
+    <string name="details_build_code_section">빌드 코드 상세 (고급)\n부트로더 리비전: %1$d\n소프트웨어 브랜치: %2$s\n빌드 리비전: %3$s\n빌드 코드 기준 월: %4$s\n이 월 정보는 이름의 일부이며 출시일이 아닙니다.</string>
+    <string name="details_same_bootloader">출시된 빌드와 동일한 부트로더 리비전을 사용합니다. 다운그레이드 가능 여부를 보장하지는 않습니다.</string>
+    <string name="details_different_bootloader">출시된 빌드와 부트로더 리비전이 다릅니다. 다운그레이드 가능 여부를 판단할 수 없습니다.</string>
+    <string name="details_components">메인 소프트웨어 (AP): %1$s\n지역/통신사 소프트웨어 (CSC): %2$s\n모뎀 소프트웨어 (CP): %3$s</string>
+    <string name="value_not_provided">제공되지 않음</string>
+
+    <!-- 로컬 검색 및 이름 검증 -->
+    <string name="toast_need_released_and_test">검색하려면 출시 빌드와 테스트 목록이 모두 필요합니다</string>
+    <string name="dialog_local_search_finished">로컬 검색 완료</string>
+    <string name="dialog_local_search_body">후보 %1$d개를 확인했으며 %2$d개 항목의 빌드 이름이 일치했습니다.\n\n일부 이름은 여전히 숨김 상태로 남을 수 있습니다. 일치는 해당 이름이 식별자에 부합함을 의미할 뿐 최신 테스트 빌드임을 보장하지 않습니다.</string>
+    <string name="toast_check_phone_first">먼저 기기를 확인하세요</string>
+    <string name="toast_wait_current_check">현재 확인이 끝날 때까지 기다려 주세요</string>
+    <string name="toast_wait_current_check_finish">현재 확인이 완료될 때까지 기다려 주세요</string>
+    <string name="verify_dialog_hint_text">/ 로 구분된 세 부분을 포함한 전체 빌드 문자열을 붙여넣으세요. FirmPulse가 기기에서 선택한 테스트 목록과 대조합니다.</string>
+    <string name="hint_full_build_string">전체 빌드 문자열</string>
+    <string name="error_enter_complete_build">전체 빌드 이름을 입력하세요</string>
+    <string name="dialog_name_verified_title">이름 확인됨</string>
+    <string name="dialog_name_verified_body">전체 이름이 이 테스트 목록의 식별자와 일치하여 기기에 저장되었습니다. 최신 여부 및 다운로드 가능 여부는 확인되지 않았습니다.</string>
+    <string name="error_no_matching_identifier">이 테스트 목록에서 해당 이름과 정확히 일치하는 식별자가 없습니다.</string>
+
+    <!-- 설정 탭 -->
+    <string name="section_settings">설정</string>
+    <string name="developer_role">개발자</string>
+    <string name="social_github">GitHub</string>
+    <string name="social_website">웹사이트</string>
+    <string name="social_linkedin">LinkedIn</string>
+    <string name="settings_group_appearance">화면 및 표시</string>
+    <string name="setting_glass_effects">글래스 효과</string>
+    <string name="setting_reduce_motion">동작 줄이기</string>
+    <string name="setting_theme">테마</string>
+    <string name="theme_dark">다크</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_system">시스템 설정 사용</string>
+    <string name="dialog_choose_theme">테마 선택</string>
+    <string name="setting_language">언어</string>
+    <string name="language_system">시스템 설정 사용</string>
+    <string name="language_system_with_detected">시스템 설정 사용 (%1$s)</string>
+    <string name="dialog_choose_language">언어 선택</string>
+    <string name="toast_wait_check_finish">현재 확인이 완료될 때까지 기다려 주세요</string>
+    <string name="settings_group_notifications">알림</string>
+    <string name="setting_watchlist_alerts">관심 기기 알림</string>
+    <string name="toast_schedule_failed">Android에서 백그라운드 확인을 예약하지 못했습니다</string>
+    <string name="setting_check_interval">확인 주기</string>
+    <plurals name="hours_count">
+        <item quantity="other">%1$d시간</item>
+    </plurals>
+    <string name="interval_1h">1시간마다</string>
+    <string name="interval_3h">3시간마다</string>
+    <string name="interval_6h">6시간마다</string>
+    <string name="interval_12h">12시간마다</string>
+    <string name="interval_24h">24시간마다</string>
+    <string name="setting_wifi_only">Wi-Fi 전용</string>
+    <string name="setting_how_alerts_work">알림 작동 방식</string>
+    <string name="dialog_alerts_help_body">기기 탭에서 추적할 휴대폰을 선택하세요. 배터리 절약을 위해 Android가 백그라운드 확인을 지연할 수 있습니다.</string>
+    <string name="notification_permission_off">알림 권한이 현재 꺼져 있습니다.</string>
+    <string name="setting_android_notifications">Android 알림 설정</string>
+    <string name="settings_group_data">내 데이터</string>
+    <string name="setting_export_devices">저장된 기기 내보내기</string>
+    <string name="setting_import_devices">저장된 기기 가져오기</string>
+    <string name="setting_clear_history">로컬 기록 지우기</string>
+    <string name="confirm_clear_history_title">로컬 기록을 지울까요?</string>
+    <string name="confirm_clear_history_message">저장된 기기와 확인된 빌드 이름은 유지되며, 이전 비교 기록과 최초 감지 날짜만 삭제됩니다.</string>
+    <string name="setting_clear_matches">일치된 빌드 이름 지우기</string>
+    <string name="confirm_clear_matches_title">일치된 이름을 지울까요?</string>
+    <string name="confirm_clear_matches_message">펌웨어 목록과 저장된 기기는 유지되며, 숨겨진 이름은 다시 검색할 수 있습니다.</string>
+    <string name="settings_group_about">정보</string>
+    <string name="setting_about_firmpulse">FirmPulse 정보</string>
+    <string name="dialog_about_body">삼성 테스트 및 출시 펌웨어를 한곳에서 확인하세요.\n\n개발자: Haroon\n버전 %1$s</string>
+    <string name="setting_privacy_sources">개인정보 및 소스</string>
+    <string name="dialog_privacy_body">펌웨어 목록과 릴리즈 노트를 불러오기 위해 입력한 모델명과 지역 코드만 삼성 서버로 전송됩니다. 삼성 서버는 사용자의 IP 주소를 확인할 수 있습니다.\n\n저장된 기기, 조회 기록, 감지된 변경 사항 및 일치된 이름은 휴대폰 내부에만 저장됩니다. 선택형 알림을 켜면 백그라운드에서 관심 기기를 확인하며 기본값은 Wi-Fi 전용입니다.\n\n내보내기나 공유를 실행하면 선택한 파일이나 보고서가 지정한 앱으로 전달됩니다. Android 백업은 꺼져 있으며 IMEI, 일련번호, 위치, 연락처 또는 통화 상태 권한을 요청하지 않습니다.\n\n소스:\nfota-cloud-dn.ospserver.net\ndoc.samsungmobile.com\nsecurity.samsungmobile.com\n\n테스트 이름은 숨김 상태로 남을 수 있습니다. 최초 감지 날짜는 이 앱의 로컬 기록이며 삼성 출시일이 아닙니다. 빌드 코드만으로 다운그레이드 안전성이나 OTA 대상 여부는 확인할 수 없습니다.</string>
+    <string name="about_android_min">Android 9 이상</string>
+    <string name="settings_group_support">FIRMPULSE 지원</string>
+    <string name="setting_star_github">GitHub에서 FirmPulse 스타 누르기</string>
+
+    <!-- 모델 검색 대화상자 및 도움말 -->
+    <string name="label_phone_model">휴대폰 모델</string>
+    <string name="hint_model_example">SM-S926N 또는 S926N</string>
+    <string name="cd_show_model_choices">모델 목록 표시</string>
+    <string name="action_choose_ending">접미사 선택: B, U, U1, N…</string>
+    <string name="dialog_choose_ending">휴대폰의 정확한 모델 접미사 선택</string>
+    <string name="label_region_csc">지역 또는 통신사 코드 (CSC)</string>
+    <string name="hint_region_example">KOO, XAA, EUX…</string>
+    <string name="cd_show_region_choices">지역 목록 표시</string>
+    <string name="action_where_find_codes">이 코드는 어디에서 찾나요?</string>
+    <string name="action_save_and_check">저장 후 확인</string>
+    <string name="error_model_invalid">정확한 모델 번호를 입력하세요 (예: SM-S928N).</string>
+    <string name="error_csc_invalid">CSC는 3자리 영문 또는 숫자여야 합니다 (예: KOO, INS).</string>
+    <string name="error_model_ending">모델 접미사를 선택하세요.</string>
+    <string name="error_model_variant_base">먼저 SM-S926 같은 기본 모델을 입력하거나 전체 모델명을 직접 입력하세요.</string>
+    <string name="dialog_help_codes_title">모델 및 지역 코드 찾기</string>
+    <string name="dialog_help_codes_body">모델명: 설정 → 휴대전화 정보 → 모델명. B, U, U1, N 같은 끝자리 접미사까지 모두 유지하세요. 접미사에 따라 기기 모델이 달라집니다.\n\n지역/통신사 코드 (CSC): 설정 → 휴대전화 정보 → 소프트웨어 정보 → 서비스 공급업체 SW 버전에서 활성화된 3자리 코드를 확인하세요. 여러 코드가 표시된다면 현재 사용 중인 코드를 확인해야 합니다.\n\n직접 입력하거나 드롭다운에서 선택할 수 있습니다. 국가만으로 활성 CSC를 정확히 알 수는 없으며, 목록이 비어 있으면 모델/코드 조합이 잘못되었을 수 있습니다.</string>
+
+    <!-- 스타 요청 -->
+    <string name="star_prompt_title">FirmPulse가 마음에 드시나요?</string>
+    <string name="star_prompt_message">GitHub에서 FirmPulse에 스타를 눌러 개발자 Haroon을 응원해 주세요.</string>
+    <string name="star_prompt_positive">GitHub에서 스타 누르기</string>
+    <string name="star_prompt_negative">나중에</string>
+
+    <!-- 일괄 확인, 저장 및 지역 비교 -->
+    <string name="toast_save_device_first">먼저 기기를 저장하세요</string>
+    <string name="toast_device_saved">관심 목록에 기기가 저장되었습니다</string>
+    <string name="hint_full_model">전체 모델명</string>
+    <string name="hint_region_codes_comma">쉼표로 구분된 지역 코드</string>
+    <string name="compare_dialog_hint">동일한 모델에 대해 최대 6개의 지역 코드를 비교할 수 있습니다. 접미사가 다르면 서로 다른 모델입니다.</string>
+    <string name="action_compare">비교</string>
+    <string name="error_compare_codes_count">3자리 지역 코드를 1~6개 입력하세요</string>
+    <string name="compare_report_title">FirmPulse 지역 비교</string>
+    <string name="compare_report_released">출시됨: %1$s</string>
+    <string name="compare_report_test">테스트: %1$s</string>
+    <string name="compare_report_published_patch">게시일: %1$s · 패치: %2$s</string>
+    <string name="compare_report_checked">확인 시각: %1$s</string>
+    <string name="compare_report_disclaimer">게시된 빌드가 모든 기기의 OTA를 보장하지는 않으며, 테스트 후보는 공식 배포 발표가 아닙니다.</string>
+    <string name="compare_col_region">지역</string>
+    <string name="compare_col_available">출시됨</string>
+    <string name="compare_col_testing">테스트</string>
+    <string name="value_not_identified">미확인</string>
+    <string name="value_check_failed">확인 실패</string>
+    <string name="value_unknown">알 수 없음</string>
+    <string name="value_failed">실패</string>
+    <string name="compare_testing_label">테스트: %1$s</string>
+    <string name="compare_published_patch">게시일 %1$s · 패치 %2$s</string>
+    <string name="compare_footer_disclaimer">등록된 빌드가 OTA 업데이트를 보장하지는 않으며, 테스트 후보는 삼성의 최신 테스트 빌드가 아닐 수 있습니다.</string>
+    <string name="dialog_region_comparison">지역 비교 결과</string>
+    <string name="action_save_devices">기기 저장</string>
+    <string name="toast_compared_saved">비교한 기기가 저장되었습니다</string>
+
+    <!-- 보고서, 내보내기, 가져오기 및 공유 -->
+    <string name="dialog_check_interrupted">확인이 중단됨</string>
+    <string name="report_matching_methods">일치 방식: MD5 및 HMAC-SHA256</string>
+    <string name="report_older_build">이전 빌드 발견: %1$s 더 최신 테스트 빌드는 아직 확인되지 않았습니다.</string>
+    <string name="report_test_list_status">테스트 목록: %1$s</string>
+    <string name="report_released_list_status">출시 목록: %1$s</string>
+    <string name="report_samsung_latest">삼성 최신 필드: %1$s</string>
+    <string name="value_empty">비어 있음</string>
+    <string name="report_android">Android: %1$s</string>
+    <string name="value_not_stated">표시되지 않음</string>
+    <string name="report_displayed_result">표시된 결과: %1$s</string>
+    <string name="report_build">빌드: %1$s</string>
+    <string name="report_matched_name">일치된 이름: %1$s</string>
+    <string name="report_source">소스: %1$s</string>
+    <string name="report_disclaimer">감지 시각은 로컬 조회 기준입니다. 테스트 항목은 공개 베타 제공 여부, 설치 가능 여부 또는 배포일을 보장하지 않습니다.</string>
+    <string name="dialog_export_title">이 결과 내보내기</string>
+    <string name="export_json">JSON: 전체 결과</string>
+    <string name="export_csv">CSV: 모든 테스트 항목</string>
+    <string name="toast_file_saved">파일이 저장되었습니다</string>
+    <string name="error_file_unavailable">파일을 사용할 수 없습니다</string>
+    <string name="error_backup_too_large">백업 파일이 너무 큽니다.</string>
+    <string name="error_backup_invalid">FirmPulse 북마크 백업 파일을 선택하세요.</string>
+    <string name="error_backup_too_many">한 번에 최대 100대의 기기만 가져올 수 있습니다.</string>
+    <string name="toast_devices_imported">저장된 기기 %1$d대를 가져왔습니다</string>
+    <string name="clip_firmpulse_report">FirmPulse 보고서</string>
+    <string name="chooser_share_result">펌웨어 결과 공유</string>
+    <string name="clip_firmpulse_result">FirmPulse 결과</string>
+    <string name="chooser_share_card">결과 카드 공유</string>
+
+    <!-- 공유 카드 PNG -->
+    <string name="card_beta_test_build">베타 / 테스트 빌드</string>
+    <string name="card_test_build">테스트 빌드</string>
+    <string name="card_check_unavailable">확인 불가</string>
+    <string name="card_could_not_check_list">삼성 목록을 확인할 수 없음</string>
+    <string name="card_listed_latest_field">삼성 최신 테스트 필드에 등록됨</string>
+    <string name="card_candidate_unconfirmed">테스트 후보 · 최신 여부 미확인</string>
+    <string name="card_older_build">이전 빌드 · 최신 테스트 빌드 미확인</string>
+    <string name="card_month_not_identified">빌드 월: 미확인</string>
+    <string name="card_month_value">빌드 코드 기준 월: %1$s</string>
+    <string name="card_published_date">게시일: %1$s</string>
+    <string name="card_not_supplied">제공되지 않음</string>
+    <string name="card_month_disclaimer">빌드 코드 기준 월은 출시일이 아닙니다.</string>
+    <string name="card_published_short">게시일: %1$s</string>
+    <string name="card_patch_short">보안 패치: %1$s</string>
+    <string name="card_s_series_disclaimer">S 시리즈 지원 준비 중 · 결과가 정확하지 않을 수 있음</string>
+    <string name="card_footer_disclaimer">테스트 항목은 공개 베타 또는 배포일을 확정하지 않습니다.</string>
+    <string name="card_developed_by">개발자: Haroon</string>
+
+    <!-- 공통 버튼 및 토스트 -->
+    <string name="action_close">닫기</string>
+    <string name="action_copy">복사</string>
+    <string name="toast_copied">복사됨</string>
+    <string name="action_share">공유</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_continue">계속</string>
+    <string name="toast_no_source">사용 가능한 소스가 없습니다</string>
+    <string name="toast_no_browser">사용 가능한 브라우저가 없습니다</string>
+    <string name="toast_alerts_off_settings">알림이 꺼져 있습니다. Android 설정에서 다시 켤 수 있습니다.</string>
+
+    <!-- 백그라운드 알림 -->
+    <string name="notification_channel_name">펌웨어 변경 알림</string>
+    <string name="notification_title">삼성 펌웨어 목록이 변경되었습니다</string>
+    <string name="notification_body">%1$s · 자세한 내용은 FirmPulse에서 확인하세요</string>
+
+    <!-- 월 형식 -->
+    <string name="month_year_format">%2$d년 %1$s</string>
+    <string-array name="month_names">
+        <item>1월</item>
+        <item>2월</item>
+        <item>3월</item>
+        <item>4월</item>
+        <item>5월</item>
+        <item>6월</item>
+        <item>7월</item>
+        <item>8월</item>
+        <item>9월</item>
+        <item>10월</item>
+        <item>11월</item>
+        <item>12월</item>
+    </string-array>
+
+    <!-- CSC 지역 제안 -->
+    <string-array name="csc_suggestions">
+        <item>KOO · 대한민국</item>
+        <item>XAA · 미국</item>
+        <item>ATT · AT&amp;T</item>
+        <item>TMB · T-Mobile</item>
+        <item>VZW · Verizon</item>
+        <item>EUX · 유럽</item>
+        <item>CHC · 중국</item>
+        <item>TGY · 홍콩</item>
+        <item>INS · 인도</item>
+        <item>PAK · 파키스탄</item>
+        <item>XAC · 캐나다</item>
+        <item>BTU · 영국</item>
+        <item>XSG · 아랍에미리트</item>
+        <item>XSA · 호주</item>
+        <item>THL · 태국</item>
+        <item>XID · 인도네시아</item>
+        <item>XXV · 베트남</item>
+        <item>ZTO · 브라질</item>
+    </string-array>
+</resources>

@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FirmPulse</string>
+
+    <!-- 导航与标题栏 -->
+    <string name="tab_home">首页</string>
+    <string name="tab_devices">设备</string>
+    <string name="tab_activity">动态</string>
+    <string name="tab_tools">工具</string>
+    <string name="tab_settings">设置</string>
+    <string name="state_selected">已选中</string>
+    <string name="cd_notification_settings">通知设置</string>
+    <string name="status_idle">三星测试固件，一目了然</string>
+    <string name="status_updated">更新于 %1$s · %2$d/2 数据源</string>
+    <string name="status_viewing_saved">正在查看历史记录，请刷新获取最新结果。</string>
+    <string name="status_checking_device">正在查询 %1$s / %2$s…</string>
+    <string name="status_check_complete">查询完成 · %1$s / %2$s</string>
+    <string name="status_checking_saved_devices">正在查询已保存设备…</string>
+    <string name="status_checking_progress">正在查询第 %1$d/%2$d 台：%3$s / %4$s</string>
+    <string name="status_saved_checks_complete">所有已保存设备查询完成</string>
+    <string name="status_comparing_regions">正在对比地区代码…</string>
+    <string name="status_comparing_progress">正在对比第 %1$d/%2$d 个：%3$s</string>
+    <string name="status_could_not_finish">未能完成，请重试。</string>
+    <string name="status_looking_for_names">正在本机匹配固件名称…</string>
+    <string name="status_search_progress">已检测 %1$d 个候选 · 匹配 %2$d 个</string>
+    <string name="status_checking_support">正在查询三星安全更新支持列表…</string>
+    <string name="status_saving_file">正在保存文件…</string>
+    <string name="status_reading_saved_devices">正在读取已保存设备…</string>
+    <string name="progress_checking_test_list">正在查询三星测试列表…</string>
+    <string name="progress_reading_release_notes">正在读取更新日志…</string>
+    <string name="progress_looking_for_test_names">正在本机查找测试固件名称…</string>
+
+    <!-- 机型选择与 S 系列提示 -->
+    <string name="selector_choose_phone">选择您的三星手机</string>
+    <string name="selector_enter_codes">输入型号与地区代码</string>
+    <string name="cd_change_model_region">更改型号与地区</string>
+    <string name="s_series_title">S 系列支持正在完善中</string>
+    <string name="s_series_message">请耐心等待，当前 S 系列的测试版与 Beta 查询结果可能尚不完全准确。</string>
+
+    <!-- 首页 -->
+    <string name="pill_test_builds">测试版本</string>
+    <string name="pill_beta_style_build">Beta 样式版本</string>
+    <string name="pill_latest_available">最新可用版本</string>
+    <string name="home_empty_title">实时追踪三星测试固件</string>
+    <string name="home_empty_subtitle">选择您的手机型号与地区代码以开始查询。</string>
+    <string name="action_choose_phone">选择手机</string>
+    <string name="action_check_again">重新查询</string>
+    <string name="action_change_phone">更换手机</string>
+    <string name="action_save_device">保存设备</string>
+    <string name="home_recent_changes">最近变更</string>
+    <string name="home_view_activity">查看动态</string>
+
+    <!-- 测试版本卡片 -->
+    <string name="cd_share_test_card">分享测试版本卡片</string>
+    <string name="cd_share_beta_card">分享 Beta 版本卡片</string>
+    <string name="cd_share_released_card">分享最新可用版本卡片</string>
+    <string name="cd_about_result">关于此结果</string>
+    <string name="dialog_test_result_title">测试查询结果</string>
+    <string name="dialog_test_result_body">%1$s\n\n仍有 %2$d 个版本名称处于隐藏状态，已识别条目中有 %3$d 个属于已发布正式版。出现在测试列表中并不代表已开启公测或即将推送。</string>
+    <string name="test_check_failed">无法查询测试版本</string>
+    <string name="test_latest_unavailable">暂无最新测试版本名称</string>
+    <string name="test_listed_latest">三星已列为最新测试版</string>
+    <string name="test_status_unconfirmed">尚未确认是否为最新测试版</string>
+    <string name="test_android_listed">Android %1$s · 三星已列出</string>
+    <plurals name="entries_count">
+        <item quantity="other">%1$d 条记录</item>
+    </plurals>
+    <string name="test_counts_summary">%1$s · %2$d 已发布 · %3$d 已识别</string>
+    <string name="action_explore_test_entries">浏览测试记录</string>
+    <string name="action_view_build_details">查看版本详情</string>
+    <string name="beta_availability_unconfirmed">公测可用性尚未确认</string>
+    <string name="action_view_beta_build">查看 Beta 版本</string>
+
+    <!-- 测试版本结论标签与说明 -->
+    <string name="choice_beta_style">Beta 样式版本</string>
+    <string name="choice_in_testing">测试中</string>
+    <string name="choice_test_candidate">候选测试版本</string>
+    <string name="choice_not_identified">未识别测试版本</string>
+    <string name="choice_no_test_data">暂无测试数据</string>
+    <string name="explanation_matches_latest_hash">该版本号与三星最新的测试标识符匹配。</string>
+    <string name="explanation_listed_latest">三星在最新测试字段中直接列出了该版本。</string>
+    <string name="explanation_found_candidate">在测试列表中发现该版本，但三星未将其标明为最新测试版本。</string>
+    <string name="explanation_found_beta">在测试列表中发现该版本，公测资格与最新状态均未确认。</string>
+    <string name="explanation_overlap_released">已识别的条目均包含在已发布软件中，尚未识别出独立的测试版本。</string>
+    <string name="explanation_list_unidentified">已获取三星测试列表，但尚未识别出当前的测试版本名称。</string>
+    <string name="explanation_no_identifiers">三星未返回此型号与地区的任何测试标识符。</string>
+
+    <!-- 较旧版本提示 -->
+    <string name="older_build_title">发现较旧版本</string>
+    <string name="older_build_subtitle">该版本似乎早于最新可用正式版，尚未识别出更新的测试版本。</string>
+    <string name="older_build_why">为何判定为较旧版本</string>
+    <string name="dialog_older_build_title">较旧版本说明</string>
+    <string name="dialog_older_build_body">%1$s\n\n版本号中的编译月份仅供参考，并非发布日期。三星服务器上可能仍存在未公开的更新测试版本。</string>
+    <string name="older_reason_published">发布于 %1$s；最新可用版本发布于 %2$s。</string>
+    <string name="older_reason_month">编译月份：%1$s；最新可用版本：%2$s。</string>
+    <string name="older_reason_revision">同一编译月份和软件分支中的较低修订版本。</string>
+
+    <!-- 最新可用卡片与本机卡片 -->
+    <string name="released_check_failed">无法查询正式版固件</string>
+    <string name="released_no_latest">未列出最新正式版本</string>
+    <string name="released_name_hidden">版本名称已隐藏</string>
+    <string name="android_version_value">Android %1$s</string>
+    <string name="published_date_line">发布日期 %1$s</string>
+    <string name="security_patch_line">安全补丁 %1$s</string>
+    <string name="action_release_notes_full_build">更新日志与完整版本号</string>
+    <string name="installed_card_title">本机当前信息</string>
+    <string name="label_android">Android 版本</string>
+    <string name="label_security_patch">安全补丁</string>
+    <string name="value_not_reported">未报告</string>
+    <string name="installed_matches_released">与当前正式版一致</string>
+    <string name="installed_differs_released">与列出的正式版不同</string>
+    <string name="action_more_phone_info">更多本机信息</string>
+    <string name="dialog_this_phone_title">本机信息</string>
+    <string name="dialog_this_phone_body">型号：%1$s\nAndroid 版本：%2$s\n版本号：%3$s\n安全补丁：%4$s\n基带版本：%5$s\n\n存在可用固件并不保证本机一定能收到 OTA 推送。</string>
+
+    <!-- 错误提示 -->
+    <string name="failure_not_found">未找到此型号与地区的固件列表，请检查两个代码是否正确。</string>
+    <string name="failure_http_error">三星服务器返回错误（%1$d），请稍后重试或切换网络。</string>
+    <string name="failure_parse_error">无法解析三星返回的数据，请重试或分享报告以便排查。</string>
+    <string name="failure_network">无法连接三星服务器，请检查网络连接后重试。</string>
+
+    <!-- 设备页 -->
+    <string name="section_your_devices">我的设备</string>
+    <string name="action_add_device">添加设备</string>
+    <string name="devices_empty">暂未保存设备，请使用手机型号和地区代码添加您的三星手机。</string>
+    <string name="cd_watch_device">关注 %1$s %2$s</string>
+    <string name="action_watch">关注</string>
+    <string name="pill_released_short">已发布</string>
+    <string name="pill_test_unknown">测试未知</string>
+    <string name="pill_test_build">测试：%1$s</string>
+    <string name="checked_time">查询于 %1$s</string>
+    <string name="action_open">打开</string>
+    <string name="action_check">查询</string>
+    <string name="action_remove_device">移除设备</string>
+    <string name="confirm_remove_device_title">移除 %1$s / %2$s？</string>
+    <string name="confirm_remove_device_message">已保存的历史查询记录仍会保留。</string>
+    <string name="action_check_all_saved">查询全部已保存设备</string>
+    <string name="action_compare_regions">对比多地区代码</string>
+    <string name="action_watchlist_help">关注列表说明</string>
+    <string name="dialog_watchlist_title">关注列表</string>
+    <string name="dialog_watchlist_body">打开开关即可关注对应设备。请在“设置”中开启“关注列表提醒”以接收后台变更通知。</string>
+
+    <!-- 动态页 -->
+    <string name="section_activity">动态</string>
+    <string name="segment_changes">变更记录</string>
+    <string name="segment_releases">正式版历史</string>
+    <string name="activity_empty">查询一台手机即可开始记录时间线。此处的日期表示本应用检测到变更的本地时间。</string>
+    <string name="event_diff_summary">新增 %1$d 条 · 移除 %2$d 条</string>
+    <string name="action_view_change">查看变更</string>
+    <string name="dialog_firmware_change_title">固件列表变更</string>
+    <string name="action_open_saved_checks">打开历史查询（%1$d）</string>
+    <string name="toast_no_saved_checks">暂无历史查询记录</string>
+    <string name="dialog_saved_checks_title">历史查询记录</string>
+    <string name="event_first_test_saved">首次保存测试列表</string>
+    <string name="event_first_released_saved">首次保存正式版列表</string>
+    <string name="event_test_changed">三星测试列表已更新</string>
+    <string name="event_released_changed">正式版固件列表已更新</string>
+    <string name="event_observed">检测时间：%1$s</string>
+    <string name="event_added_heading">新增（%1$d）：</string>
+    <string name="event_removed_heading">移除（%1$d）：</string>
+    <string name="event_test_disclaimer">测试列表中出现新条目本身并不直接等同于新版本确认或推送公告。</string>
+
+    <!-- 正式版历史与安全更新周期 -->
+    <string name="release_notes_unavailable">暂无官方更新日志</string>
+    <string name="pill_released">已发布</string>
+    <string name="action_view_build">查看版本</string>
+    <string name="label_published">发布日期</string>
+    <string name="value_not_listed">未列出</string>
+    <string name="action_whats_changed">更新内容</string>
+    <string name="dialog_release_notes_title">三星官方更新日志</string>
+    <string name="release_note_body">%1$s\nAndroid 版本：%2$s\n发布日期：%3$s\n安全补丁：%4$s\n\n%5$s</string>
+    <string name="value_no_description">未提供更新说明。</string>
+    <string name="action_open_release_notes">打开三星官方更新日志</string>
+    <string name="action_check_security_schedule">查询安全更新频率</string>
+    <string name="toast_check_release_notes_first">请先查询该手机的更新日志以识别机型名称</string>
+    <string name="cadence_unconfirmed">未在三星官方支持列表中找到精确匹配项，更新频率暂未确认。</string>
+    <string name="cadence_result">%1$s：%2$s安全更新。实际推送时间可能因运营商与地区而异。\n查询于 %3$s</string>
+    <string name="cadence_monthly">每月</string>
+    <string name="cadence_quarterly">每季度</string>
+    <string name="cadence_biannual">每半年</string>
+    <string name="dialog_security_schedule_title">安全更新频率</string>
+
+    <!-- 工具 / 固件浏览器 -->
+    <string name="section_build_explorer">固件浏览器</string>
+    <string name="action_check_phone_first">请先查询一台手机</string>
+    <string name="hint_search_build">搜索版本号或标识符</string>
+    <string name="action_filter_results">筛选结果</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_hidden">隐藏</string>
+    <string name="filter_matched">已匹配</string>
+    <string name="tools_filtered_summary">%1$s · 已匹配 %2$d 条</string>
+    <string name="action_find_names_locally">在本机匹配测试版本名称</string>
+    <string name="action_check_known_name">校验已知固件版本号</string>
+    <string name="pill_already_released">已发布版本</string>
+    <string name="pill_name_matched">名称已匹配</string>
+    <string name="pill_name_hidden">名称已隐藏</string>
+    <string name="pill_beta_style">Beta 样式</string>
+    <string name="pill_visible_build">可见版本</string>
+    <string name="first_observed_here">本机首次检测到：%1$s</string>
+    <string name="action_full_entry_details">完整条目与详情</string>
+    <string name="dialog_test_identifier_title">测试标识符</string>
+    <string name="dialog_test_identifier_body">%1$s\n\n尚未验证对应的固件名称。该标识符本身不会透露 Android 或 One UI 版本。</string>
+    <string name="tools_identified_heading">已识别 · %1$d</string>
+    <string name="action_show_more_identified">显示更多已识别条目</string>
+    <string name="tools_hidden_entries_count">%1$d 条隐藏记录</string>
+    <string name="action_hide">收起</string>
+    <string name="action_show">展开</string>
+    <string name="tools_showing_count">当前显示 %1$d / %2$d 条</string>
+    <string name="action_show_30_more">再显示 30 条</string>
+    <string name="tools_no_matching">无匹配条目</string>
+    <string name="action_export_json_csv">导出 JSON 或 CSV</string>
+    <string name="action_share_result_card">分享结果图片卡片</string>
+    <string name="action_share_full_report">分享完整文本报告</string>
+    <string name="action_open_test_list">打开三星测试列表源</string>
+
+    <!-- 版本详情 -->
+    <string name="dialog_test_build_details">测试版本详情</string>
+    <string name="dialog_released_build_details">正式版本详情</string>
+    <string name="details_older_build">发现较旧版本，尚未识别出更新的测试版本。\n%1$s</string>
+    <string name="details_s_series">S 系列支持正在完善中，测试版与 Beta 结果可能尚不完全准确。</string>
+    <string name="details_test_disclaimer">出现在测试列表中并不代表已开启公测或确定发布日期。</string>
+    <string name="details_also_released">该版本也出现在已发布的正式软件中。</string>
+    <string name="details_samsung_identifier">三星标识符：%1$s</string>
+    <string name="details_build_code_section">版本号解析（高级）\n引导程序版本 (BL)：%1$d\n软件分支：%2$s\n编译修订号：%3$s\n编码编译月份：%4$s\n该月份属于版本号编码，并非正式发布日期。</string>
+    <string name="details_same_bootloader">与当前正式版使用相同的引导程序版本，但无法据此判断是否支持降级。</string>
+    <string name="details_different_bootloader">与当前正式版的引导程序版本不同，无法据此判断是否支持降级。</string>
+    <string name="details_components">主系统软件 (AP)：%1$s\n地区/运营商软件 (CSC)：%2$s\n基带软件 (CP)：%3$s</string>
+    <string name="value_not_provided">未提供</string>
+
+    <!-- 本地搜索与手动校验 -->
+    <string name="toast_need_released_and_test">需要同时具备正式版和测试列表才能进行本地匹配</string>
+    <string name="dialog_local_search_finished">本地匹配完成</string>
+    <string name="dialog_local_search_body">共检测 %1$d 个候选组合，已为 %2$d 条记录匹配到版本号。\n\n部分名称可能仍保持隐藏。匹配成功仅证明该名称与标识符相符，并不代表它是最新测试版。</string>
+    <string name="toast_check_phone_first">请先查询一台手机</string>
+    <string name="toast_wait_current_check">请等待当前查询完成</string>
+    <string name="toast_wait_current_check_finish">请等待当前查询结束</string>
+    <string name="verify_dialog_hint_text">粘贴完整的固件版本号（包含以 / 分隔的三段），FirmPulse 将在本机与当前测试列表进行比对。</string>
+    <string name="hint_full_build_string">完整版本号字符串</string>
+    <string name="error_enter_complete_build">请输入完整的固件版本号</string>
+    <string name="dialog_name_verified_title">版本号验证通过</string>
+    <string name="dialog_name_verified_body">该完整版本号与此测试列表中的标识符匹配，已保存在本机。最新状态与可下载性暂无法确认。</string>
+    <string name="error_no_matching_identifier">当前测试列表中没有与该完整版本号完全匹配的标识符。</string>
+
+    <!-- 设置页 -->
+    <string name="section_settings">设置</string>
+    <string name="developer_role">开发者</string>
+    <string name="social_github">GitHub</string>
+    <string name="social_website">个人网站</string>
+    <string name="social_linkedin">LinkedIn</string>
+    <string name="settings_group_appearance">外观与显示</string>
+    <string name="setting_glass_effects">毛玻璃效果</string>
+    <string name="setting_reduce_motion">减弱动态效果</string>
+    <string name="setting_theme">主题</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="dialog_choose_theme">选择主题</string>
+    <string name="setting_language">语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_system_with_detected">跟随系统（%1$s）</string>
+    <string name="dialog_choose_language">选择语言</string>
+    <string name="toast_wait_check_finish">请等待本次查询完成</string>
+    <string name="settings_group_notifications">通知提醒</string>
+    <string name="setting_watchlist_alerts">关注列表提醒</string>
+    <string name="toast_schedule_failed">Android 无法安排后台查询任务</string>
+    <string name="setting_check_interval">检查间隔</string>
+    <plurals name="hours_count">
+        <item quantity="other">%1$d 小时</item>
+    </plurals>
+    <string name="interval_1h">每小时</string>
+    <string name="interval_3h">每 3 小时</string>
+    <string name="interval_6h">每 6 小时</string>
+    <string name="interval_12h">每 12 小时</string>
+    <string name="interval_24h">每 24 小时</string>
+    <string name="setting_wifi_only">仅限 Wi-Fi</string>
+    <string name="setting_how_alerts_work">提醒工作原理</string>
+    <string name="dialog_alerts_help_body">在“设备”页勾选需要关注的手机。为节省电量，Android 可能会延迟执行后台检查。</string>
+    <string name="notification_permission_off">通知权限当前已关闭。</string>
+    <string name="setting_android_notifications">Android 通知设置</string>
+    <string name="settings_group_data">数据管理</string>
+    <string name="setting_export_devices">导出已保存设备</string>
+    <string name="setting_import_devices">导入已保存设备</string>
+    <string name="setting_clear_history">清除本地历史记录</string>
+    <string name="confirm_clear_history_title">清除本地历史记录？</string>
+    <string name="confirm_clear_history_message">已保存设备和已验证版本号将被保留，历史变更对比与首次检测日期将被清除。</string>
+    <string name="setting_clear_matches">清除已匹配版本名称</string>
+    <string name="confirm_clear_matches_title">清除已匹配的名称？</string>
+    <string name="confirm_clear_matches_message">固件列表与已保存设备将被保留，隐藏名称可随时重新匹配。</string>
+    <string name="settings_group_about">关于</string>
+    <string name="setting_about_firmpulse">关于 FirmPulse</string>
+    <string name="dialog_about_body">一站式查询三星测试版与正式版固件。\n\n开发者：Haroon\n版本：%1$s</string>
+    <string name="setting_privacy_sources">隐私与数据源</string>
+    <string name="dialog_privacy_body">应用仅向三星服务器发送您填写的型号与地区代码以获取固件列表和更新日志，三星会看到您的 IP 地址。\n\n已保存设备、查询记录、检测到的变更和匹配名称均仅保存在本机。开启可选提醒后将在后台检查关注设备，默认仅在 Wi-Fi 下运行。\n\n导出或分享功能仅在您主动操作时将数据发送给您选择的应用。已关闭 Android 自动备份，不请求 IMEI、序列号、位置、通讯录或手机状态权限。\n\n数据源：\nfota-cloud-dn.ospserver.net\ndoc.samsungmobile.com\nsecurity.samsungmobile.com\n\n测试版本名称可能保持隐藏。首次检测日期仅记录本机观测时间，并非三星发布日期。版本号本身不能证明是否可安全降级或收到 OTA。</string>
+    <string name="about_android_min">支持 Android 9 及以上</string>
+    <string name="settings_group_support">支持 FIRMPULSE</string>
+    <string name="setting_star_github">在 GitHub 上为 FirmPulse 点星</string>
+
+    <!-- 型号搜索弹窗与帮助 -->
+    <string name="label_phone_model">手机型号</string>
+    <string name="hint_model_example">例如 SM-S926U 或 S926U</string>
+    <string name="cd_show_model_choices">显示型号列表</string>
+    <string name="action_choose_ending">选择后缀：B、U、U1、N…</string>
+    <string name="dialog_choose_ending">选择与手机一致的型号后缀</string>
+    <string name="label_region_csc">地区或运营商代码 (CSC)</string>
+    <string name="hint_region_example">例如 CHC、TGY、XAA、EUX…</string>
+    <string name="cd_show_region_choices">显示地区列表</string>
+    <string name="action_where_find_codes">如何查看型号与地区代码？</string>
+    <string name="action_save_and_check">保存并查询</string>
+    <string name="error_model_invalid">请输入完整准确的型号，例如 SM-S928B。</string>
+    <string name="error_csc_invalid">CSC 必须是 3 位字母或数字，例如 CHC、KOO 或 INS。</string>
+    <string name="error_model_ending">请选择型号后缀。</string>
+    <string name="error_model_variant_base">请先输入基础型号（如 SM-S926），或手动输入完整型号。</string>
+    <string name="dialog_help_codes_title">查找型号与地区代码</string>
+    <string name="dialog_help_codes_body">手机型号：设置 → 关于手机 → 型号。请保留完整后缀（如 B、U、U1、N、0 等），不同后缀对应不同硬件版本。\n\n地区/运营商代码 (CSC)：设置 → 关于手机 → 软件信息 → 运营商软件版本。查找当前生效的 3 位代码；若列有多个代码，请确认当前实际激活的代码。\n\n您可以手动输入或从下拉列表中选择。仅凭所在国家并不一定能确定手机当前激活的 CSC；若查不到列表，可能是型号或代码组合有误。</string>
+
+    <!-- 点星提示 -->
+    <string name="star_prompt_title">喜欢 FirmPulse 吗？</string>
+    <string name="star_prompt_message">欢迎在 GitHub 上为 FirmPulse 点亮 Star 支持开发者 Haroon。</string>
+    <string name="star_prompt_positive">前往 GitHub 点星</string>
+    <string name="star_prompt_negative">暂不</string>
+
+    <!-- 批量查询、保存与多地区对比 -->
+    <string name="toast_save_device_first">请先保存一台设备</string>
+    <string name="toast_device_saved">已保存到关注列表</string>
+    <string name="hint_full_model">完整型号</string>
+    <string name="hint_region_codes_comma">多个地区代码请用逗号分隔</string>
+    <string name="compare_dialog_hint">最多可同时对比同一准确型号的 6 个地区代码。不同型号后缀属于不同机型变体。</string>
+    <string name="action_compare">开始对比</string>
+    <string name="error_compare_codes_count">请输入 1 到 6 个三位地区代码</string>
+    <string name="compare_report_title">FirmPulse 多地区对比</string>
+    <string name="compare_report_released">正式版：%1$s</string>
+    <string name="compare_report_test">测试版：%1$s</string>
+    <string name="compare_report_published_patch">发布：%1$s · 补丁：%2$s</string>
+    <string name="compare_report_checked">查询时间：%1$s</string>
+    <string name="compare_report_disclaimer">已发布版本不保证所有手机均能收到 OTA，候选测试版本也不代表官方推送公告。</string>
+    <string name="compare_col_region">地区</string>
+    <string name="compare_col_available">正式版</string>
+    <string name="compare_col_testing">测试版</string>
+    <string name="value_not_identified">未识别</string>
+    <string name="value_check_failed">查询失败</string>
+    <string name="value_unknown">未知</string>
+    <string name="value_failed">失败</string>
+    <string name="compare_testing_label">测试状态：%1$s</string>
+    <string name="compare_published_patch">发布 %1$s · 补丁 %2$s</string>
+    <string name="compare_footer_disclaimer">列表中的版本不保证触发 OTA 更新，候选测试版可能并非三星最新的测试版本。</string>
+    <string name="dialog_region_comparison">地区对比结果</string>
+    <string name="action_save_devices">保存设备</string>
+    <string name="toast_compared_saved">已保存对比的设备</string>
+
+    <!-- 报告、导出、导入与分享 -->
+    <string name="dialog_check_interrupted">查询已中断</string>
+    <string name="report_matching_methods">匹配算法：MD5 与 HMAC-SHA256</string>
+    <string name="report_older_build">发现较旧版本：%1$s 尚未识别出更新的测试版本。</string>
+    <string name="report_test_list_status">测试列表状态：%1$s</string>
+    <string name="report_released_list_status">正式列表状态：%1$s</string>
+    <string name="report_samsung_latest">三星最新字段：%1$s</string>
+    <string name="value_empty">空</string>
+    <string name="report_android">Android 版本：%1$s</string>
+    <string name="value_not_stated">未标明</string>
+    <string name="report_displayed_result">显示结论：%1$s</string>
+    <string name="report_build">版本号：%1$s</string>
+    <string name="report_matched_name">已匹配名称：%1$s</string>
+    <string name="report_source">来源：%1$s</string>
+    <string name="report_disclaimer">观测时间为本机查询时间。测试条目不代表公测资格、可刷入性或正式推送日期。</string>
+    <string name="dialog_export_title">导出本次查询</string>
+    <string name="export_json">JSON：完整查询结果</string>
+    <string name="export_csv">CSV：全部测试条目</string>
+    <string name="toast_file_saved">文件已保存</string>
+    <string name="error_file_unavailable">文件不可用</string>
+    <string name="error_backup_too_large">备份文件过大。</string>
+    <string name="error_backup_invalid">请选择有效的 FirmPulse 设备备份文件。</string>
+    <string name="error_backup_too_many">单次最多可导入 100 台设备。</string>
+    <string name="toast_devices_imported">已导入 %1$d 台保存的设备</string>
+    <string name="clip_firmpulse_report">FirmPulse 固件报告</string>
+    <string name="chooser_share_result">分享固件查询结果</string>
+    <string name="clip_firmpulse_result">FirmPulse 查询结果</string>
+    <string name="chooser_share_card">分享结果图片卡片</string>
+
+    <!-- 分享图片卡片 PNG -->
+    <string name="card_beta_test_build">BETA / 测试版本</string>
+    <string name="card_test_build">测试版本</string>
+    <string name="card_check_unavailable">查询不可用</string>
+    <string name="card_could_not_check_list">无法查询三星列表</string>
+    <string name="card_listed_latest_field">已列于三星最新测试字段</string>
+    <string name="card_candidate_unconfirmed">候选测试版本 · 最新状态未确认</string>
+    <string name="card_older_build">较旧版本 · 尚未识别出更新测试版</string>
+    <string name="card_month_not_identified">编译月份：未识别</string>
+    <string name="card_month_value">版本号编译月份：%1$s</string>
+    <string name="card_published_date">发布日期：%1$s</string>
+    <string name="card_not_supplied">未提供</string>
+    <string name="card_month_disclaimer">版本号中的编译月份并非正式发布日期。</string>
+    <string name="card_published_short">发布日期：%1$s</string>
+    <string name="card_patch_short">安全补丁：%1$s</string>
+    <string name="card_s_series_disclaimer">S 系列支持完善中 · 结果可能存在误差</string>
+    <string name="card_footer_disclaimer">测试条目不代表公测资格或正式推送日期。</string>
+    <string name="card_developed_by">开发者：Haroon</string>
+
+    <!-- 通用按钮与提示 -->
+    <string name="action_close">关闭</string>
+    <string name="action_copy">复制</string>
+    <string name="toast_copied">已复制</string>
+    <string name="action_share">分享</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_continue">继续</string>
+    <string name="toast_no_source">暂无可用来源链接</string>
+    <string name="toast_no_browser">未找到可用浏览器</string>
+    <string name="toast_alerts_off_settings">提醒已关闭，您可在 Android 系统设置中重新开启。</string>
+
+    <!-- 后台通知 -->
+    <string name="notification_channel_name">固件变更通知</string>
+    <string name="notification_title">三星固件列表已更新</string>
+    <string name="notification_body">%1$s · 打开 FirmPulse 查看详情</string>
+
+    <!-- 月份格式化 -->
+    <string name="month_year_format">%2$d年%1$s</string>
+    <string-array name="month_names">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
+
+    <!-- CSC 地区建议 -->
+    <string-array name="csc_suggestions">
+        <item>CHC · 中国大陆</item>
+        <item>TGY · 中国香港</item>
+        <item>KOO · 韩国</item>
+        <item>XAA · 美国</item>
+        <item>ATT · AT&amp;T</item>
+        <item>TMB · T-Mobile</item>
+        <item>VZW · Verizon</item>
+        <item>EUX · 欧洲</item>
+        <item>INS · 印度</item>
+        <item>PAK · 巴基斯坦</item>
+        <item>XAC · 加拿大</item>
+        <item>BTU · 英国</item>
+        <item>XSG · 阿联酋</item>
+        <item>XSA · 澳大利亚</item>
+        <item>THL · 泰国</item>
+        <item>XID · 印度尼西亚</item>
+        <item>XXV · 越南</item>
+        <item>ZTO · 巴西</item>
+    </string-array>
+</resources>
