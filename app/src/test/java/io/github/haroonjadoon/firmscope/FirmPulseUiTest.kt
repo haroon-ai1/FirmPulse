@@ -444,5 +444,106 @@ class FirmPulseUiTest {
         }
         controller.pause().stop().destroy()
     }
+    @Test @Config(qualifiers="zh-rCN-w393dp-h852dp-xhdpi") fun systemLocaleInitializesChineseAutomatically() {
+        store.prefs.edit().remove(PulseLocale.PREF_KEY).commit()
+        val controller=Robolectric.buildActivity(MainActivity::class.java).setup();val activity=controller.get()
+        val strings=texts(activity.window.decorView)
+        assertTrue(strings.contains("实时追踪三星测试固件"))
+        assertTrue(strings.contains("选择手机"))
+        for(tab in listOf("首页","设备","动态","工具","设置")) {
+            val item=views(activity.window.decorView).first { it.contentDescription?.toString()==tab }
+            assertNotNull(item)
+        }
+        nav(activity,"设置")
+        val settingsTexts=texts(activity.window.decorView)
+        assertTrue(settingsTexts.contains("语言"))
+        assertTrue(settingsTexts.contains("跟随系统"))
+        click(activity.window.decorView,"语言")
+        val dialog=ShadowAlertDialog.getLatestAlertDialog()
+        val items=(0 until dialog.listView.adapter.count).map { dialog.listView.adapter.getItem(it).toString() }
+        assertEquals("跟随系统（简体中文）",items[0])
+        assertEquals(listOf("English","简体中文","한국어"),items.drop(1))
+        dialog.dismiss();controller.pause().stop().destroy()
+    }
+
+    @Test @Config(qualifiers="ko-rKR-w393dp-h852dp-xhdpi") fun systemLocaleInitializesKoreanAutomatically() {
+        store.prefs.edit().remove(PulseLocale.PREF_KEY).commit()
+        val controller=Robolectric.buildActivity(MainActivity::class.java).setup();val activity=controller.get()
+        val strings=texts(activity.window.decorView)
+        assertTrue(strings.contains("삼성의 테스트 빌드를 한눈에"))
+        assertTrue(strings.contains("기기 선택"))
+        for(tab in listOf("홈","기기","활동","도구","설정")) {
+            val item=views(activity.window.decorView).first { it.contentDescription?.toString()==tab }
+            assertNotNull(item)
+        }
+        nav(activity,"설정")
+        val settingsTexts=texts(activity.window.decorView)
+        assertTrue(settingsTexts.contains("언어"))
+        assertTrue(settingsTexts.contains("시스템 설정 사용"))
+        click(activity.window.decorView,"언어")
+        val dialog=ShadowAlertDialog.getLatestAlertDialog()
+        val items=(0 until dialog.listView.adapter.count).map { dialog.listView.adapter.getItem(it).toString() }
+        assertEquals("시스템 설정 사용 (한국어)",items[0])
+        dialog.dismiss();controller.pause().stop().destroy()
+    }
+
+    @Test @Config(qualifiers="fr-rFR-w393dp-h852dp-xhdpi") fun unsupportedSystemLocaleFallsBackToEnglish() {
+        store.prefs.edit().remove(PulseLocale.PREF_KEY).commit()
+        val controller=Robolectric.buildActivity(MainActivity::class.java).setup();val activity=controller.get()
+        val strings=texts(activity.window.decorView)
+        assertTrue(strings.contains("Follow what Samsung is testing"))
+        assertTrue(strings.contains("Choose a phone"))
+        controller.pause().stop().destroy()
+    }
+
+    @Test fun manualLanguageSelectionOverridesSystemAndPersists() {
+        val controller=Robolectric.buildActivity(MainActivity::class.java).setup();val activity=controller.get()
+        nav(activity,"Settings")
+        click(activity.window.decorView,"Language")
+        val dialog=ShadowAlertDialog.getLatestAlertDialog();val list=dialog.listView
+        list.performItemClick(list.adapter.getView(2,null,list),2,list.adapter.getItemId(2))
+        assertEquals(PulseLocale.LANG_ZH,store.prefs.getString(PulseLocale.PREF_KEY,""))
+        controller.recreate()
+        val zhTexts=texts(controller.get().window.decorView)
+        assertTrue(zhTexts.contains("设置"))
+        assertTrue(zhTexts.contains("简体中文"))
+        click(controller.get().window.decorView,"语言")
+        val koDialog=ShadowAlertDialog.getLatestAlertDialog();val koList=koDialog.listView
+        koList.performItemClick(koList.adapter.getView(3,null,koList),3,koList.adapter.getItemId(3))
+        assertEquals(PulseLocale.LANG_KO,store.prefs.getString(PulseLocale.PREF_KEY,""))
+        controller.recreate()
+        val koTexts=texts(controller.get().window.decorView)
+        assertTrue(koTexts.contains("설정"))
+        assertTrue(koTexts.contains("한국어"))
+        controller.pause().stop().destroy()
+    }
+
+    @Test fun chineseAndKoreanPopulatedAllTabsAndLargeFontRenderWithoutUntranslatedLeaks() {
+        val beta="S926USQU6ZZH2/S926UOYN6ZZH2/S926USQU6DZH2"
+        val snapshot=fixture(true).put("test",feed("",listOf(candidate,beta))).put("localMatches",JSONObject())
+        seed(snapshot);store.saveDevice(FirmwareCore.Device("SM-S926U","XAA"),true)
+        val forbiddenEnglish=listOf("TEST BUILDS","LATEST AVAILABLE","Check again","Test candidate","Older build found","View build details","Your devices","Build explorer","Watchlist alerts")
+
+        store.prefs.edit().putString(PulseLocale.PREF_KEY,PulseLocale.LANG_ZH).commit()
+        RuntimeEnvironment.setFontScale(1.5f)
+        val zhController=Robolectric.buildActivity(MainActivity::class.java).setup();val zhActivity=zhController.get()
+        for(name in listOf("首页","设备","动态","工具","设置")) {
+            nav(zhActivity,name)
+            val all=texts(zhActivity.window.decorView)
+            for(bad in forbiddenEnglish) assertFalse("Untranslated '$bad' leaked in zh tab $name",all.contains(bad))
+        }
+        zhController.pause().stop().destroy()
+
+        store.prefs.edit().putString(PulseLocale.PREF_KEY,PulseLocale.LANG_KO).commit()
+        val koController=Robolectric.buildActivity(MainActivity::class.java).setup();val koActivity=koController.get()
+        for(name in listOf("홈","기기","활동","도구","설정")) {
+            nav(koActivity,name)
+            val all=texts(koActivity.window.decorView)
+            for(bad in forbiddenEnglish) assertFalse("Untranslated '$bad' leaked in ko tab $name",all.contains(bad))
+        }
+        koController.pause().stop().destroy()
+        RuntimeEnvironment.setFontScale(1f)
+    }
 
 }
+

@@ -97,13 +97,13 @@ class PulseUi(val context: Context,val dark: Boolean) {
         if(subtitle.isNotEmpty()) parent.addView(label(subtitle,13,muted),margin(0,16))
     }
     fun line(parent: LinearLayout,name: String,value: String) {
-        val r=row();r.addView(label(name,13,muted),weight());r.addView(label(value,13,ink,true),weight());parent.addView(r,margin(7,3))
+        val r=row();r.addView(label(name,13,muted),weight().apply { rightMargin=dp(8) });r.addView(label(value,13,ink,true),weight());parent.addView(r,margin(7,3))
     }
     fun setting(parent: LinearLayout,title: String,value: String="",onClick: ()->Unit) {
         val r=row().apply { minimumHeight=dp(50);isClickable=true;isFocusable=true;setOnClickListener { onClick() };PulseMotion.press(this)
             background=RippleDrawable(ColorStateList.valueOf(Color.argb(25,130,180,255)),null,shape(radius=10)) }
         r.addView(label(title,14),weight())
-        if(value.isNotEmpty())r.addView(label(value,13,muted),LinearLayout.LayoutParams(-2,-2).apply { rightMargin=dp(8) })
+        if(value.isNotEmpty())r.addView(label(value,13,muted),LinearLayout.LayoutParams(-2,-2).apply { leftMargin=dp(8);rightMargin=dp(8) })
         r.addView(PulseIcon(context,"arrow",muted),LinearLayout.LayoutParams(dp(16),dp(16)));parent.addView(r)
     }
     fun destructive(parent: LinearLayout,title: String,onClick: ()->Unit) {

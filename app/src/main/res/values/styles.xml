@@ -15,7 +15,7 @@
         <item name="android:colorAccent">#7DB6FF</item>
         <item name="android:colorBackground">#11233B</item>
         <item name="android:colorBackgroundFloating">#11233B</item>
-        <item name="android:windowBackground">#11233B</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_dark</item>
         <item name="android:textColorPrimary">#F0F5FF</item>
         <item name="android:textColorSecondary">#A0B4D2</item>
     </style>
@@ -23,7 +23,7 @@
         <item name="android:colorAccent">#145ABA</item>
         <item name="android:colorBackground">#FFFFFF</item>
         <item name="android:colorBackgroundFloating">#FFFFFF</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_light</item>
         <item name="android:textColorPrimary">#112B48</item>
         <item name="android:textColorSecondary">#516982</item>
     </style>
