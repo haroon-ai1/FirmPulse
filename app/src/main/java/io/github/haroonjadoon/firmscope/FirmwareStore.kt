@@ -7,8 +7,10 @@ import org.json.JSONObject
 import java.util.concurrent.Executors
 
 class FirmwareStore(context: Context) {
-    val prefs = context.applicationContext.getSharedPreferences("firmscope", Context.MODE_PRIVATE)
+    private val appContext: Context = context.applicationContext ?: context
+    val prefs = appContext.getSharedPreferences("firmscope", Context.MODE_PRIVATE)
     companion object { private val lock = Any() }
+    private fun localizedContext(): Context = PulseLocale.wrap(appContext)
     fun json(key: String) = runCatching { JSONObject(prefs.getString(key, "{}")!!) }.getOrDefault(JSONObject())
     fun array(key: String) = runCatching { JSONArray(prefs.getString(key, "[]")!!) }.getOrDefault(JSONArray())
     fun devices() = prefs.getStringSet("devices", emptySet()).orEmpty().sorted()
@@ -49,20 +51,33 @@ class FirmwareStore(context: Context) {
     }
     fun choice(snapshot: JSONObject) = FirmwareCore.selectTest(feed(snapshot.getJSONObject("test")),official(snapshot),matches(snapshot))
     fun summary(snapshot: JSONObject) = FirmwareCore.summarizeTest(feed(snapshot.getJSONObject("test")),official(snapshot),matches(snapshot))
+    private fun publishedDate(snapshot: JSONObject, value: String): java.time.LocalDate? {
+        val notes=snapshot.optJSONObject("notes")?.optJSONArray("releases") ?: JSONArray()
+        for(i in 0 until notes.length()) {
+            val note=notes.optJSONObject(i) ?: continue
+            if(note.optString("build")==FirmwareCore.ap(value)) return runCatching { java.time.LocalDate.parse(note.optString("date")) }.getOrNull()
+        }
+        return null
+    }
     fun olderTestReason(snapshot: JSONObject, build: String): String {
         if(build.isEmpty() || snapshot.optJSONObject("official")?.optString("status")!="OK")return ""
         val released=snapshot.getJSONObject("official").optString("latest")
-        val notes=snapshot.optJSONObject("notes")?.optJSONArray("releases") ?: JSONArray()
-        fun published(value: String): java.time.LocalDate? {
-            for(i in 0 until notes.length()) {
-                val note=notes.optJSONObject(i) ?: continue
-                if(note.optString("build")==FirmwareCore.ap(value))return runCatching { java.time.LocalDate.parse(note.optString("date")) }.getOrNull()
-            }
-            return null
-        }
-        val testDate=published(build);val releasedDate=published(released)
+        val testDate=publishedDate(snapshot,build);val releasedDate=publishedDate(snapshot,released)
         if(testDate!=null && releasedDate!=null)return if(testDate.isBefore(releasedDate)) "Published $testDate; latest available published $releasedDate." else ""
         return FirmwareCore.olderBuildReason(build,released)
+    }
+    fun olderTestLocalizedReason(context: Context, snapshot: JSONObject, build: String, formatMonth: (String)->String): String {
+        if(build.isEmpty() || snapshot.optJSONObject("official")?.optString("status")!="OK") return ""
+        val released=snapshot.getJSONObject("official").optString("latest")
+        val testDate=publishedDate(snapshot,build);val releasedDate=publishedDate(snapshot,released)
+        if(testDate!=null && releasedDate!=null) {
+            return if(testDate.isBefore(releasedDate)) context.getString(R.string.older_reason_published, testDate.toString(), releasedDate.toString()) else ""
+        }
+        return when(FirmwareCore.olderBuildKind(build,released)) {
+            FirmwareCore.OlderKind.EARLIER_MONTH -> context.getString(R.string.older_reason_month, formatMonth(build), formatMonth(released))
+            FirmwareCore.OlderKind.LOWER_REVISION -> context.getString(R.string.older_reason_revision)
+            else -> ""
+        }
     }
     private fun encode(result: FirmwareCore.Result): JSONObject {
         val value=JSONObject().put("status",result.status.name).put("message",result.message).put("source",result.source).put("httpCode",result.httpCode)
@@ -71,15 +86,16 @@ class FirmwareStore(context: Context) {
     }
     fun fetch(device: FirmwareCore.Device, progress: (String)->Unit = {}): JSONObject {
         val pool=Executors.newFixedThreadPool(3)
+        val strings=localizedContext()
         try {
-            progress("Checking Samsung's test list…")
+            progress(strings.getString(R.string.progress_checking_test_list))
             val test=pool.submit<FirmwareCore.Result> { FirmwareCore.fetch(device,true) }
             val released=pool.submit<FirmwareCore.Result> { FirmwareCore.fetch(device,false) }
             val notes=pool.submit<SamsungInfo.Document> { SamsungInfo.fetch(device) }
             val snapshot=JSONObject().put("appVersion",FirmwareCore.CLIENT_VERSION).put("matchingMethods",JSONArray(listOf("MD5","HMAC-SHA256")))
                 .put("model",device.model).put("csc",device.csc).put("time",System.currentTimeMillis())
                 .put("test",encode(test.get())).put("official",encode(released.get()))
-            progress("Reading release notes…")
+            progress(strings.getString(R.string.progress_reading_release_notes))
             val doc=notes.get()
             val releases=JSONArray()
             doc.releases.forEach { releases.put(JSONObject().put("build",it.build).put("android",it.android).put("date",it.date).put("patch",it.patch).put("notes",it.notes)) }
@@ -88,7 +104,7 @@ class FirmwareStore(context: Context) {
             if(snapshot.getJSONObject("test").optString("status")=="OK") {
                 snapshot.put("localMatches",json("recovered:${device.key()}"))
                 if(snapshot.getJSONObject("official").optString("status")=="OK") {
-                    progress("Looking for test build names on your phone…")
+                    progress(strings.getString(R.string.progress_looking_for_test_names))
                     enrich(snapshot,false)
                 }
             }
@@ -187,9 +203,10 @@ class FirmwareStore(context: Context) {
         JSONObject().put("app","FirmPulse").put("format",1).put("devices",values).toString(2)
     }
     fun importBookmarks(value: String): Int = synchronized(lock) {
-        require(value.length<=1048576) { "The backup is too large." }
-        val backup=JSONObject(value);require(backup.optString("app")=="FirmPulse" && backup.optInt("format")==1) { "Select a FirmPulse bookmark backup." }
-        val values=backup.getJSONArray("devices");require(values.length()<=100) { "Import up to 100 devices at once." }
+        val strings=localizedContext()
+        require(value.length<=1048576) { strings.getString(R.string.error_backup_too_large) }
+        val backup=JSONObject(value);require(backup.optString("app")=="FirmPulse" && backup.optInt("format")==1) { strings.getString(R.string.error_backup_invalid) }
+        val values=backup.getJSONArray("devices");require(values.length()<=100) { strings.getString(R.string.error_backup_too_many) }
         val validated=(0 until values.length()).map { i -> val item=values.getJSONObject(i); FirmwareCore.Device(item.getString("model"),item.getString("csc")) to item.optBoolean("watch") }
         val saved=devices().toMutableSet();val watch=watched().toMutableSet()
         validated.forEach { (d,w)->saved.add(d.key());if(w) watch.add(d.key()) }

@@ -49,7 +49,10 @@ public final class SamsungInfo {
         if(html.length()>FirmwareCore.MAX_BYTES) throw new IllegalArgumentException("Release document is too large.");
         String name=text(first(html,"<h1\\b[^>]*>(.*?)</h1>")).replaceAll("\\s*\\([^)]*\\)\\s*$", "").trim();
         String plain=text(html).replace("빌드번호", "Build Number").replace("안드로이드 버전", "Android version")
-                .replace("릴리즈 일자", "Release Date").replace("보안 패치 레벨", "Security patch level");
+                .replace("릴리즈 일자", "Release Date").replace("보안 패치 레벨", "Security patch level")
+                .replace("内部版本号", "Build Number").replace("版本号", "Build Number").replace("組建編號", "Build Number")
+                .replace("Android 版本", "Android version").replace("发布日期", "Release Date").replace("發行日期", "Release Date")
+                .replace("安全补丁级别", "Security patch level").replace("安全性修補程式層級", "Security patch level");
         Matcher start=Pattern.compile("(?i)Build Number\\s*:\\s*([A-Z0-9._/]+)").matcher(plain);
         List<Integer> begins=new ArrayList<>(), ends=new ArrayList<>(); List<String> builds=new ArrayList<>();
         while(start.find() && builds.size()<150) { begins.add(start.start()); ends.add(start.end()); builds.add(start.group(1)); }

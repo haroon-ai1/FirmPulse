@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FirmPulse</string>
+
+    <!-- Navigation & Header -->
+    <string name="tab_home">Home</string>
+    <string name="tab_devices">Devices</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_settings">Settings</string>
+    <string name="state_selected">Selected</string>
+    <string name="cd_notification_settings">Notification settings</string>
+    <string name="status_idle">Test builds, at a glance</string>
+    <string name="status_updated">Updated %1$s · %2$d/2 sources</string>
+    <string name="status_viewing_saved">Viewing a saved check. Refresh for a current result.</string>
+    <string name="status_checking_device">Checking %1$s / %2$s…</string>
+    <string name="status_check_complete">Check complete · %1$s / %2$s</string>
+    <string name="status_checking_saved_devices">Checking saved devices…</string>
+    <string name="status_checking_progress">Checking %1$d of %2$d: %3$s / %4$s</string>
+    <string name="status_saved_checks_complete">Saved-device checks complete</string>
+    <string name="status_comparing_regions">Comparing region codes…</string>
+    <string name="status_comparing_progress">Comparing %1$d of %2$d: %3$s</string>
+    <string name="status_could_not_finish">Couldn\'t finish. Please try again.</string>
+    <string name="status_looking_for_names">Looking for names on your phone…</string>
+    <string name="status_search_progress">%1$d possibilities checked · %2$d matches</string>
+    <string name="status_checking_support">Checking Samsung\'s support list…</string>
+    <string name="status_saving_file">Saving your file…</string>
+    <string name="status_reading_saved_devices">Reading saved devices…</string>
+    <string name="progress_checking_test_list">Checking Samsung\'s test list…</string>
+    <string name="progress_reading_release_notes">Reading release notes…</string>
+    <string name="progress_looking_for_test_names">Looking for test build names on your phone…</string>
+
+    <!-- Selector & S-series notice -->
+    <string name="selector_choose_phone">Choose your Samsung phone</string>
+    <string name="selector_enter_codes">Enter a model and region code</string>
+    <string name="cd_change_model_region">Change model and region</string>
+    <string name="s_series_title">S-series support coming soon</string>
+    <string name="s_series_message">Please wait. Test and beta results may not be fully accurate yet.</string>
+
+    <!-- Home -->
+    <string name="pill_test_builds">TEST BUILDS</string>
+    <string name="pill_beta_style_build">BETA-STYLE BUILD</string>
+    <string name="pill_latest_available">LATEST AVAILABLE</string>
+    <string name="home_empty_title">Follow what Samsung is testing</string>
+    <string name="home_empty_subtitle">Choose your model and region to begin.</string>
+    <string name="action_choose_phone">Choose a phone</string>
+    <string name="action_check_again">Check again</string>
+    <string name="action_change_phone">Change phone</string>
+    <string name="action_save_device">Save device</string>
+    <string name="home_recent_changes">Recent changes</string>
+    <string name="home_view_activity">View activity</string>
+
+    <!-- Test card -->
+    <string name="cd_share_test_card">Share test build card</string>
+    <string name="cd_share_beta_card">Share beta build card</string>
+    <string name="cd_share_released_card">Share latest available card</string>
+    <string name="cd_about_result">About this result</string>
+    <string name="dialog_test_result_title">Test result</string>
+    <string name="dialog_test_result_body">%1$s\n\n%2$d names remain hidden. %3$d identified entries are already released. A test-list entry does not confirm a public beta or rollout.</string>
+    <string name="test_check_failed">Couldn\'t check test builds</string>
+    <string name="test_latest_unavailable">Latest test name unavailable</string>
+    <string name="test_listed_latest">Listed as latest by Samsung</string>
+    <string name="test_status_unconfirmed">Latest status unconfirmed</string>
+    <string name="test_android_listed">Android %1$s · listed by Samsung</string>
+    <plurals name="entries_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <string name="test_counts_summary">%1$s · %2$d released · %3$d named</string>
+    <string name="action_explore_test_entries">Explore test entries</string>
+    <string name="action_view_build_details">View build details</string>
+    <string name="beta_availability_unconfirmed">Public beta availability unconfirmed</string>
+    <string name="action_view_beta_build">View beta build</string>
+
+    <!-- Test choice labels & explanations -->
+    <string name="choice_beta_style">Beta-style build</string>
+    <string name="choice_in_testing">In testing</string>
+    <string name="choice_test_candidate">Test candidate</string>
+    <string name="choice_not_identified">Test build not identified</string>
+    <string name="choice_no_test_data">No test data listed</string>
+    <string name="explanation_matches_latest_hash">This build matches Samsung\'s latest test identifier.</string>
+    <string name="explanation_listed_latest">Samsung lists this build in its latest test field.</string>
+    <string name="explanation_found_candidate">Found in the test list. Samsung has not identified it as the latest test build.</string>
+    <string name="explanation_found_beta">Found in the test list. Public beta availability and latest status are unconfirmed.</string>
+    <string name="explanation_overlap_released">The identified entries include released software. A separate test build has not been identified.</string>
+    <string name="explanation_list_unidentified">Samsung\'s test list is available, but a current build name has not been identified.</string>
+    <string name="explanation_no_identifiers">Samsung returned no test identifiers for this model and region.</string>
+
+    <!-- Older build notice -->
+    <string name="older_build_title">Older build found</string>
+    <string name="older_build_subtitle">This appears older than the latest available build. A newer test build hasn\'t been identified.</string>
+    <string name="older_build_why">Why this looks older</string>
+    <string name="dialog_older_build_title">Older build</string>
+    <string name="dialog_older_build_body">%1$s\n\nA build-code month is a clue, not a release date. A newer hidden test build may exist.</string>
+    <string name="older_reason_published">Published %1$s; latest available published %2$s.</string>
+    <string name="older_reason_month">Build month: %1$s; latest available: %2$s.</string>
+    <string name="older_reason_revision">Lower revision in the same build month and software branch.</string>
+
+    <!-- Released card & Installed card -->
+    <string name="released_check_failed">Couldn\'t check released firmware</string>
+    <string name="released_no_latest">No latest build listed</string>
+    <string name="released_name_hidden">Build name hidden</string>
+    <string name="android_version_value">Android %1$s</string>
+    <string name="published_date_line">Published %1$s</string>
+    <string name="security_patch_line">Security patch %1$s</string>
+    <string name="action_release_notes_full_build">Release notes &amp; full build</string>
+    <string name="installed_card_title">On this phone</string>
+    <string name="label_android">Android</string>
+    <string name="label_security_patch">Security patch</string>
+    <string name="value_not_reported">Not reported</string>
+    <string name="installed_matches_released">Matches the released build</string>
+    <string name="installed_differs_released">Differs from the listed released build</string>
+    <string name="action_more_phone_info">More phone information</string>
+    <string name="dialog_this_phone_title">This phone</string>
+    <string name="dialog_this_phone_body">Model: %1$s\nAndroid: %2$s\nBuild: %3$s\nSecurity patch: %4$s\nRadio software: %5$s\n\nAn available build does not guarantee an OTA update for this phone.</string>
+
+    <!-- Failure messages -->
+    <string name="failure_not_found">No list was found for this model and region. Check both codes.</string>
+    <string name="failure_http_error">Samsung returned a server error (%1$d). Try again or use another network.</string>
+    <string name="failure_parse_error">Samsung\'s response couldn\'t be read. Try again or share the report for troubleshooting.</string>
+    <string name="failure_network">Couldn\'t reach Samsung. Check your connection and try again.</string>
+
+    <!-- Devices tab -->
+    <string name="section_your_devices">Your devices</string>
+    <string name="action_add_device">Add a device</string>
+    <string name="devices_empty">No saved devices yet. Add your phone using its model and region code.</string>
+    <string name="cd_watch_device">Watch %1$s %2$s</string>
+    <string name="action_watch">Watch</string>
+    <string name="pill_released_short">Released</string>
+    <string name="pill_test_unknown">Test unknown</string>
+    <string name="pill_test_build">Test: %1$s</string>
+    <string name="checked_time">Checked %1$s</string>
+    <string name="action_open">Open</string>
+    <string name="action_check">Check</string>
+    <string name="action_remove_device">Remove device</string>
+    <string name="confirm_remove_device_title">Remove %1$s / %2$s?</string>
+    <string name="confirm_remove_device_message">Its saved checks will stay in history.</string>
+    <string name="action_check_all_saved">Check all saved devices</string>
+    <string name="action_compare_regions">Compare region codes</string>
+    <string name="action_watchlist_help">Watchlist help</string>
+    <string name="dialog_watchlist_title">Watchlist</string>
+    <string name="dialog_watchlist_body">The switch selects devices to watch. Enable Watchlist alerts in Settings for notifications.</string>
+
+    <!-- Activity tab -->
+    <string name="section_activity">Activity</string>
+    <string name="segment_changes">Changes</string>
+    <string name="segment_releases">Releases</string>
+    <string name="activity_empty">Check a phone to start its timeline. Dates here show when this app observed a change.</string>
+    <string name="event_diff_summary">%1$d entries added · %2$d removed</string>
+    <string name="action_view_change">View change</string>
+    <string name="dialog_firmware_change_title">Firmware list change</string>
+    <string name="action_open_saved_checks">Open saved checks (%1$d)</string>
+    <string name="toast_no_saved_checks">No saved checks yet</string>
+    <string name="dialog_saved_checks_title">Saved checks</string>
+    <string name="event_first_test_saved">First test list saved</string>
+    <string name="event_first_released_saved">First released list saved</string>
+    <string name="event_test_changed">Samsung\'s test list changed</string>
+    <string name="event_released_changed">Released firmware list changed</string>
+    <string name="event_observed">Observed %1$s</string>
+    <string name="event_added_heading">Added (%1$d):</string>
+    <string name="event_removed_heading">Removed (%1$d):</string>
+    <string name="event_test_disclaimer">An entry appearing in a test list does not by itself identify a new build or confirm a rollout.</string>
+
+    <!-- Release history & security schedule -->
+    <string name="release_notes_unavailable">Release notes unavailable</string>
+    <string name="pill_released">RELEASED</string>
+    <string name="action_view_build">View build</string>
+    <string name="label_published">Published</string>
+    <string name="value_not_listed">Not listed</string>
+    <string name="action_whats_changed">What\'s changed</string>
+    <string name="dialog_release_notes_title">Samsung release notes</string>
+    <string name="release_note_body">%1$s\nAndroid: %2$s\nPublished: %3$s\nSecurity patch: %4$s\n\n%5$s</string>
+    <string name="value_no_description">No description provided.</string>
+    <string name="action_open_release_notes">Open Samsung\'s release notes</string>
+    <string name="action_check_security_schedule">Check security update schedule</string>
+    <string name="toast_check_release_notes_first">Check this phone\'s release notes first</string>
+    <string name="cadence_unconfirmed">No exact match in Samsung\'s support list. Support status is unconfirmed.</string>
+    <string name="cadence_result">%1$s: %2$s security updates. Timing can vary by carrier and region.\nChecked %3$s</string>
+    <string name="cadence_monthly">Monthly</string>
+    <string name="cadence_quarterly">Quarterly</string>
+    <string name="cadence_biannual">Twice a year</string>
+    <string name="dialog_security_schedule_title">Security update schedule</string>
+
+    <!-- Tools / Build explorer -->
+    <string name="section_build_explorer">Build explorer</string>
+    <string name="action_check_phone_first">Check a phone first</string>
+    <string name="hint_search_build">Search a build or identifier</string>
+    <string name="action_filter_results">Filter results</string>
+    <string name="filter_all">All</string>
+    <string name="filter_hidden">Hidden</string>
+    <string name="filter_matched">Matched</string>
+    <string name="tools_filtered_summary">%1$s · %2$d matched</string>
+    <string name="action_find_names_locally">Find test build names locally</string>
+    <string name="action_check_known_name">Check a known build name</string>
+    <string name="pill_already_released">ALREADY RELEASED</string>
+    <string name="pill_name_matched">NAME MATCHED</string>
+    <string name="pill_name_hidden">NAME HIDDEN</string>
+    <string name="pill_beta_style">BETA-STYLE</string>
+    <string name="pill_visible_build">VISIBLE BUILD</string>
+    <string name="first_observed_here">First observed here %1$s</string>
+    <string name="action_full_entry_details">Full entry &amp; details</string>
+    <string name="dialog_test_identifier_title">Test identifier</string>
+    <string name="dialog_test_identifier_body">%1$s\n\nNo build name has been verified. This identifier does not reveal an Android or One UI version.</string>
+    <string name="tools_identified_heading">Identified · %1$d</string>
+    <string name="action_show_more_identified">Show more identified entries</string>
+    <string name="tools_hidden_entries_count">%1$d hidden entries</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_show">Show</string>
+    <string name="tools_showing_count">Showing %1$d of %2$d</string>
+    <string name="action_show_30_more">Show 30 more</string>
+    <string name="tools_no_matching">No matching entries</string>
+    <string name="action_export_json_csv">Export JSON or CSV</string>
+    <string name="action_share_result_card">Share a result card</string>
+    <string name="action_share_full_report">Share full report</string>
+    <string name="action_open_test_list">Open Samsung\'s test list</string>
+
+    <!-- Build details -->
+    <string name="dialog_test_build_details">Test build details</string>
+    <string name="dialog_released_build_details">Released build details</string>
+    <string name="details_older_build">Older build found. A newer test build hasn\'t been identified.\n%1$s</string>
+    <string name="details_s_series">S-series support coming soon. Test and beta results may not be fully accurate yet.</string>
+    <string name="details_test_disclaimer">A test-list entry does not confirm a public beta or release date.</string>
+    <string name="details_also_released">This build also appears in released software.</string>
+    <string name="details_samsung_identifier">Samsung identifier: %1$s</string>
+    <string name="details_build_code_section">Build-code details (advanced)\nBootloader revision: %1$d\nSoftware branch: %2$s\nBuild revision: %3$s\nEncoded build month: %4$s\nThis month is part of the name, not its release date.</string>
+    <string name="details_same_bootloader">Uses the same bootloader revision as the released build. This does not establish whether downgrading is possible.</string>
+    <string name="details_different_bootloader">Has a different bootloader revision from the released build. This does not establish whether downgrading is possible.</string>
+    <string name="details_components">Main software (AP): %1$s\nRegion/carrier software (CSC): %2$s\nModem software (CP): %3$s</string>
+    <string name="value_not_provided">Not provided</string>
+
+    <!-- Local search & Verify dialog -->
+    <string name="toast_need_released_and_test">A released build and test list are needed for this search</string>
+    <string name="dialog_local_search_finished">Local search finished</string>
+    <string name="dialog_local_search_body">%1$d possibilities checked. %2$d entries have matching build names.\n\nSome names may remain hidden. A match proves that a name fits an identifier, not that it is the latest test build.</string>
+    <string name="toast_check_phone_first">Check a phone first</string>
+    <string name="toast_wait_current_check">Wait for the current check</string>
+    <string name="toast_wait_current_check_finish">Wait for the current check to finish</string>
+    <string name="verify_dialog_hint_text">Paste the complete build string, including its three parts separated by /. FirmPulse checks it against the selected test list on this phone.</string>
+    <string name="hint_full_build_string">Full build string</string>
+    <string name="error_enter_complete_build">Enter a complete build name</string>
+    <string name="dialog_name_verified_title">Name verified</string>
+    <string name="dialog_name_verified_body">The full name matches an identifier in this test list. It is saved locally. Latest status and download availability are not confirmed.</string>
+    <string name="error_no_matching_identifier">No identifier in this test list matches that exact name.</string>
+
+    <!-- Settings tab -->
+    <string name="section_settings">Settings</string>
+    <string name="developer_role">Developer</string>
+    <string name="social_github">GitHub</string>
+    <string name="social_website">Website</string>
+    <string name="social_linkedin">LinkedIn</string>
+    <string name="settings_group_appearance">APPEARANCE</string>
+    <string name="setting_glass_effects">Glass effects</string>
+    <string name="setting_reduce_motion">Reduce motion</string>
+    <string name="setting_theme">Theme</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">Use phone setting</string>
+    <string name="dialog_choose_theme">Choose a theme</string>
+    <string name="setting_language">Language</string>
+    <string name="language_system">Use phone setting</string>
+    <string name="language_system_with_detected">Use phone setting (%1$s)</string>
+    <string name="dialog_choose_language">Choose a language</string>
+    <string name="toast_wait_check_finish">Wait for this check to finish</string>
+    <string name="settings_group_notifications">NOTIFICATIONS</string>
+    <string name="setting_watchlist_alerts">Watchlist alerts</string>
+    <string name="toast_schedule_failed">Android couldn\'t schedule the checks</string>
+    <string name="setting_check_interval">Check interval</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="interval_1h">Every hour</string>
+    <string name="interval_3h">Every 3 hours</string>
+    <string name="interval_6h">Every 6 hours</string>
+    <string name="interval_12h">Every 12 hours</string>
+    <string name="interval_24h">Every 24 hours</string>
+    <string name="setting_wifi_only">Wi-Fi only</string>
+    <string name="setting_how_alerts_work">How alerts work</string>
+    <string name="dialog_alerts_help_body">Choose watched phones in Devices. Android may delay background checks to save battery.</string>
+    <string name="notification_permission_off">Notification permission is currently off.</string>
+    <string name="setting_android_notifications">Android notification settings</string>
+    <string name="settings_group_data">YOUR DATA</string>
+    <string name="setting_export_devices">Export saved devices</string>
+    <string name="setting_import_devices">Import saved devices</string>
+    <string name="setting_clear_history">Clear history</string>
+    <string name="confirm_clear_history_title">Clear local history?</string>
+    <string name="confirm_clear_history_message">Saved devices and verified build names will stay. Previous-check comparisons and first-observed dates will be cleared.</string>
+    <string name="setting_clear_matches">Clear matched build names</string>
+    <string name="confirm_clear_matches_title">Clear matched names?</string>
+    <string name="confirm_clear_matches_message">Firmware lists and saved devices will stay. Hidden names can be searched again.</string>
+    <string name="settings_group_about">ABOUT</string>
+    <string name="setting_about_firmpulse">About FirmPulse</string>
+    <string name="dialog_about_body">Samsung test and released firmware, in one place.\n\nDeveloped by Haroon.\nVersion %1$s</string>
+    <string name="setting_privacy_sources">Privacy &amp; sources</string>
+    <string name="dialog_privacy_body">Your model and region code are sent to Samsung to retrieve firmware lists and release notes. Samsung sees your IP address.\n\nSaved devices, checks, observed changes and matched names stay on your phone. Optional alerts check your watched devices in the background. Wi-Fi only is on by default.\n\nExporting or sharing sends the chosen file or report to the app you select. Android backup is off. No IMEI, serial number, location, contacts or phone-state access is requested.\n\nSources:\nfota-cloud-dn.ospserver.net\ndoc.samsungmobile.com\nsecurity.samsungmobile.com\n\nTest names can remain hidden. First-observed dates belong to this app; they are not Samsung release dates. Downgrade safety and OTA eligibility are not established by a build code.</string>
+    <string name="about_android_min">Android 9+</string>
+    <string name="settings_group_support">SUPPORT FIRMPULSE</string>
+    <string name="setting_star_github">Star FirmPulse on GitHub</string>
+
+    <!-- Search dialog & Help -->
+    <string name="label_phone_model">Phone model</string>
+    <string name="hint_model_example">SM-S926U or S926U</string>
+    <string name="cd_show_model_choices">Show model choices</string>
+    <string name="action_choose_ending">Choose ending: B, U, U1, N…</string>
+    <string name="dialog_choose_ending">Use your phone\'s exact ending</string>
+    <string name="label_region_csc">Region or carrier code (CSC)</string>
+    <string name="hint_region_example">XAA, EUX, PAK…</string>
+    <string name="cd_show_region_choices">Show region choices</string>
+    <string name="action_where_find_codes">Where do I find these codes?</string>
+    <string name="action_save_and_check">Save &amp; check</string>
+    <string name="error_model_invalid">Use the exact model number, for example SM-S928B.</string>
+    <string name="error_csc_invalid">CSC must contain three letters or digits, for example INS or PAK.</string>
+    <string name="error_model_ending">Select a model ending.</string>
+    <string name="error_model_variant_base">Enter a model such as SM-S926 first, or type the full model yourself.</string>
+    <string name="dialog_help_codes_title">Find your model &amp; region</string>
+    <string name="dialog_help_codes_body">Model: Settings → About phone → Model number. Keep the full ending, such as B, U, U1 or N. These endings identify different phone variants.\n\nRegion/carrier code (CSC): Settings → About phone → Software information → Service provider software version. Find your active three-character code. If several codes are listed, check which is active for your phone.\n\nYou can type either field manually or use the dropdown. Selecting your country alone may not identify your phone\'s active CSC. A missing list can mean the model/code combination is incorrect.</string>
+
+    <!-- Star prompt -->
+    <string name="star_prompt_title">Enjoying FirmPulse?</string>
+    <string name="star_prompt_message">Support Haroon by starring FirmPulse on GitHub.</string>
+    <string name="star_prompt_positive">Star on GitHub</string>
+    <string name="star_prompt_negative">Not now</string>
+
+    <!-- Batch, Save & Compare -->
+    <string name="toast_save_device_first">Save a device first</string>
+    <string name="toast_device_saved">Device saved to your watchlist</string>
+    <string name="hint_full_model">Full model</string>
+    <string name="hint_region_codes_comma">Region codes, separated by commas</string>
+    <string name="compare_dialog_hint">Compare up to six region codes for the same exact phone model. Different model endings are different variants.</string>
+    <string name="action_compare">Compare</string>
+    <string name="error_compare_codes_count">Enter one to six three-character codes</string>
+    <string name="compare_report_title">FirmPulse region comparison</string>
+    <string name="compare_report_released">Released: %1$s</string>
+    <string name="compare_report_test">Test: %1$s</string>
+    <string name="compare_report_published_patch">Published: %1$s · Patch: %2$s</string>
+    <string name="compare_report_checked">Checked: %1$s</string>
+    <string name="compare_report_disclaimer">A published build does not guarantee an OTA for every phone. Test candidates are not confirmed rollout announcements.</string>
+    <string name="compare_col_region">Region</string>
+    <string name="compare_col_available">Available</string>
+    <string name="compare_col_testing">Testing</string>
+    <string name="value_not_identified">Not identified</string>
+    <string name="value_check_failed">Check failed</string>
+    <string name="value_unknown">Unknown</string>
+    <string name="value_failed">Failed</string>
+    <string name="compare_testing_label">Testing: %1$s</string>
+    <string name="compare_published_patch">Published %1$s · Patch %2$s</string>
+    <string name="compare_footer_disclaimer">A listed build does not guarantee an OTA update. Test candidates may not be Samsung\'s latest test build.</string>
+    <string name="dialog_region_comparison">Region comparison</string>
+    <string name="action_save_devices">Save devices</string>
+    <string name="toast_compared_saved">Compared devices saved</string>
+
+    <!-- Report, Export, Import & Share -->
+    <string name="dialog_check_interrupted">Check interrupted</string>
+    <string name="report_matching_methods">Matching methods: MD5 and HMAC-SHA256</string>
+    <string name="report_older_build">Older build found: %1$s A newer test build hasn\'t been identified.</string>
+    <string name="report_test_list_status">Test list: %1$s</string>
+    <string name="report_released_list_status">Released list: %1$s</string>
+    <string name="report_samsung_latest">Samsung\'s latest field: %1$s</string>
+    <string name="value_empty">Empty</string>
+    <string name="report_android">Android: %1$s</string>
+    <string name="value_not_stated">Not stated</string>
+    <string name="report_displayed_result">Displayed result: %1$s</string>
+    <string name="report_build">Build: %1$s</string>
+    <string name="report_matched_name">Matched name: %1$s</string>
+    <string name="report_source">Source: %1$s</string>
+    <string name="report_disclaimer">Observed times are local checks. Test entries do not establish public beta availability, installability or rollout dates.</string>
+    <string name="dialog_export_title">Export this check</string>
+    <string name="export_json">JSON: complete result</string>
+    <string name="export_csv">CSV: all test entries</string>
+    <string name="toast_file_saved">File saved</string>
+    <string name="error_file_unavailable">File unavailable</string>
+    <string name="error_backup_too_large">The backup is too large.</string>
+    <string name="error_backup_invalid">Select a FirmPulse bookmark backup.</string>
+    <string name="error_backup_too_many">Import up to 100 devices at once.</string>
+    <string name="toast_devices_imported">%1$d saved devices imported</string>
+    <string name="clip_firmpulse_report">FirmPulse report</string>
+    <string name="chooser_share_result">Share firmware result</string>
+    <string name="clip_firmpulse_result">FirmPulse result</string>
+    <string name="chooser_share_card">Share result card</string>
+
+    <!-- Share Card PNG -->
+    <string name="card_beta_test_build">BETA / TEST BUILD</string>
+    <string name="card_test_build">TEST BUILD</string>
+    <string name="card_check_unavailable">Check unavailable</string>
+    <string name="card_could_not_check_list">Couldn\'t check Samsung\'s list</string>
+    <string name="card_listed_latest_field">Listed in Samsung\'s latest test field</string>
+    <string name="card_candidate_unconfirmed">Test candidate · latest status unconfirmed</string>
+    <string name="card_older_build">Older build · newer test build not identified</string>
+    <string name="card_month_not_identified">Build month: not identified</string>
+    <string name="card_month_value">Build-code month: %1$s</string>
+    <string name="card_published_date">Published date: %1$s</string>
+    <string name="card_not_supplied">not supplied</string>
+    <string name="card_month_disclaimer">A build-code month is not a release date.</string>
+    <string name="card_published_short">Published: %1$s</string>
+    <string name="card_patch_short">Security patch: %1$s</string>
+    <string name="card_s_series_disclaimer">S-series support coming soon · results may be inaccurate</string>
+    <string name="card_footer_disclaimer">Test entries do not confirm a public beta or rollout date.</string>
+    <string name="card_developed_by">Developed by Haroon</string>
+
+    <!-- Common buttons & Toasts -->
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="toast_copied">Copied</string>
+    <string name="action_share">Share</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_continue">Continue</string>
+    <string name="toast_no_source">No source available</string>
+    <string name="toast_no_browser">No browser available</string>
+    <string name="toast_alerts_off_settings">Alerts are off. You can enable them in Android settings.</string>
+
+    <!-- WatchJob Notifications -->
+    <string name="notification_channel_name">Firmware changes</string>
+    <string name="notification_title">Samsung\'s firmware list changed</string>
+    <string name="notification_body">%1$s · Open FirmPulse for details</string>
+
+    <!-- Month formatting -->
+    <string name="month_year_format">%1$s %2$d</string>
+    <string-array name="month_names">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- CSC Region Suggestions -->
+    <string-array name="csc_suggestions">
+        <item>XAA · United States</item>
+        <item>ATT · AT&amp;T</item>
+        <item>TMB · T-Mobile</item>
+        <item>VZW · Verizon</item>
+        <item>EUX · Europe</item>
+        <item>INS · India</item>
+        <item>PAK · Pakistan</item>
+        <item>KOO · South Korea</item>
+        <item>CHC · China</item>
+        <item>TGY · Hong Kong</item>
+        <item>XAC · Canada</item>
+        <item>BTU · United Kingdom</item>
+        <item>XSG · United Arab Emirates</item>
+        <item>XSA · Australia</item>
+        <item>THL · Thailand</item>
+        <item>XID · Indonesia</item>
+        <item>XXV · Vietnam</item>
+        <item>ZTO · Brazil</item>
+    </string-array>
+</resources>

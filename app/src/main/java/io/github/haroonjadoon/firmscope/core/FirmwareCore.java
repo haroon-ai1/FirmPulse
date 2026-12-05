@@ -155,21 +155,33 @@ public final class FirmwareCore {
         String suffix = buildSuffix(value);
         return suffix.isEmpty() ? "" : suffix.substring(2);
     }
-    public static String codeMonth(String value) {
+    public static int[] codeYearMonth(String value) {
         String suffix = buildSuffix(value);
-        if (suffix.isEmpty()) return "";
+        if (suffix.isEmpty()) return null;
+        return new int[]{2011 + suffix.charAt(3) - 'K', suffix.charAt(4) - 'A' + 1};
+    }
+    public static String codeMonth(String value) {
+        int[] ym = codeYearMonth(value);
+        if (ym == null) return "";
         String[] months = {"January", "February", "March", "April", "May", "June",
                 "July", "August", "September", "October", "November", "December"};
-        return months[suffix.charAt(4) - 'A'] + " " + (2011 + suffix.charAt(3) - 'K');
+        return months[ym[1] - 1] + " " + ym[0];
+    }
+    public enum OlderKind { NONE, EARLIER_MONTH, LOWER_REVISION }
+    public static OlderKind olderBuildKind(String candidate, String released) {
+        String a=buildSuffix(candidate), b=buildSuffix(released);
+        if (a.isEmpty() || b.isEmpty() || !sameFamily(candidate,released)) return OlderKind.NONE;
+        int month=(a.charAt(3)-b.charAt(3))*12+a.charAt(4)-b.charAt(4);
+        if (month<0) return OlderKind.EARLIER_MONTH;
+        if (month==0 && a.charAt(1)==b.charAt(1) && a.charAt(2)==b.charAt(2) && a.charAt(5)<b.charAt(5))
+            return OlderKind.LOWER_REVISION;
+        return OlderKind.NONE;
     }
     /** Conservative age clue: compare dates first, revisions only within the same branch. */
     public static String olderBuildReason(String candidate, String released) {
-        String a=buildSuffix(candidate), b=buildSuffix(released);
-        if (a.isEmpty() || b.isEmpty() || !sameFamily(candidate,released)) return "";
-        int month=(a.charAt(3)-b.charAt(3))*12+a.charAt(4)-b.charAt(4);
-        if (month<0) return "Build month: "+codeMonth(candidate)+"; latest available: "+codeMonth(released)+".";
-        if (month==0 && a.charAt(1)==b.charAt(1) && a.charAt(2)==b.charAt(2) && a.charAt(5)<b.charAt(5))
-            return "Lower revision in the same build month and software branch.";
+        OlderKind kind = olderBuildKind(candidate, released);
+        if (kind == OlderKind.EARLIER_MONTH) return "Build month: "+codeMonth(candidate)+"; latest available: "+codeMonth(released)+".";
+        if (kind == OlderKind.LOWER_REVISION) return "Lower revision in the same build month and software branch.";
         return "";
     }
     /** A ranking of comparable build codes, not a claim about Samsung's unpublished latest field. */
@@ -214,11 +226,20 @@ public final class FirmwareCore {
             return compareBuildCodes(recoveredClue, visibleClue) > 0 ? recoveredClue : visibleClue;
         }
     }
+    public enum ChoiceKind { BETA_STYLE, IN_TESTING, TEST_CANDIDATE, NOT_IDENTIFIED, NO_TEST_DATA }
+    public enum ExplanationKind {
+        MATCHES_LATEST_HASH, LISTED_LATEST, FOUND_CANDIDATE, FOUND_BETA,
+        OVERLAP_RELEASED, LIST_UNIDENTIFIED, NO_IDENTIFIERS
+    }
     public static final class TestChoice {
         public final String build, label, explanation;
         public final boolean published;
-        TestChoice(String build, String label, String explanation, boolean published) {
+        public final ChoiceKind kind;
+        public final ExplanationKind explanationKind;
+        TestChoice(String build, String label, String explanation, boolean published,
+                   ChoiceKind kind, ExplanationKind explanationKind) {
             this.build = build; this.label = label; this.explanation = explanation; this.published = published;
+            this.kind = kind; this.explanationKind = explanationKind;
         }
     }
     public static TestChoice selectTest(Feed test, Feed official, Map<String, String> recovered) {
@@ -226,17 +247,26 @@ public final class FirmwareCore {
         String identified = isHash(latest) ? recovered.getOrDefault(latest.toLowerCase(Locale.ROOT), "") : latest;
         if (isHash(latest) && !matchesCandidate(latest, identified)) identified = "";
         if (!identified.isEmpty() && sameFamily(identified, official.latest) && !isReleasedBuild(identified, official)) {
-            return new TestChoice(identified, isBetaStyle(identified) ? "Beta-style build" : "In testing",
-                    isHash(latest) ? "This build matches Samsung's latest test identifier." : "Samsung lists this build in its latest test field.", true);
+            boolean beta = isBetaStyle(identified);
+            boolean hashed = isHash(latest);
+            return new TestChoice(identified, beta ? "Beta-style build" : "In testing",
+                    hashed ? "This build matches Samsung's latest test identifier." : "Samsung lists this build in its latest test field.", true,
+                    beta ? ChoiceKind.BETA_STYLE : ChoiceKind.IN_TESTING,
+                    hashed ? ExplanationKind.MATCHES_LATEST_HASH : ExplanationKind.LISTED_LATEST);
         }
         TestSummary summary = summarizeTest(test, official, recovered);
         String clue = summary.bestClue();
-        if (!clue.isEmpty()) return new TestChoice(clue, "Test candidate", "Found in the test list. Samsung has not identified it as the latest test build.", false);
-        if (!summary.betaClue.isEmpty()) return new TestChoice(summary.betaClue, "Beta-style build", "Found in the test list. Public beta availability and latest status are unconfirmed.", false);
+        if (!clue.isEmpty()) return new TestChoice(clue, "Test candidate", "Found in the test list. Samsung has not identified it as the latest test build.", false,
+                ChoiceKind.TEST_CANDIDATE, ExplanationKind.FOUND_CANDIDATE);
+        if (!summary.betaClue.isEmpty()) return new TestChoice(summary.betaClue, "Beta-style build", "Found in the test list. Public beta availability and latest status are unconfirmed.", false,
+                ChoiceKind.BETA_STYLE, ExplanationKind.FOUND_BETA);
         boolean entries = !latest.isEmpty() || !test.previous.isEmpty();
         return new TestChoice("", entries ? "Test build not identified" : "No test data listed",
                 summary.releasedOverlapCount > 0 ? "The identified entries include released software. A separate test build has not been identified." :
-                entries ? "Samsung's test list is available, but a current build name has not been identified." : "Samsung returned no test identifiers for this model and region.", false);
+                entries ? "Samsung's test list is available, but a current build name has not been identified." : "Samsung returned no test identifiers for this model and region.", false,
+                entries ? ChoiceKind.NOT_IDENTIFIED : ChoiceKind.NO_TEST_DATA,
+                summary.releasedOverlapCount > 0 ? ExplanationKind.OVERLAP_RELEASED :
+                entries ? ExplanationKind.LIST_UNIDENTIFIED : ExplanationKind.NO_IDENTIFIERS);
     }
     public static TestSummary summarizeTest(Feed test, String official, Map<String, String> recovered) {
         return summarizeTest(test, new Feed(official, "", Collections.emptyList()), recovered);

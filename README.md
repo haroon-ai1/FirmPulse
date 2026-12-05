@@ -19,12 +19,13 @@ FirmPulse checking firmware on a Samsung Galaxy A-series phone.
 - Share a branded PNG from the test/beta or latest-available card, with complete build strings and supplied dates.
 - Use a compact interface with a floating glass tab bar, blue test cards and green released cards.
 - Follow your phone's theme by default, or choose Light or Dark. Glass effects and Reduce motion are configurable.
+- Supports English, Simplified Chinese (简体中文), and Korean (한국어), automatically initializing from your system language with an in-app language switcher in Settings.
 
 No account, advertising, analytics, home-screen widget or app-owned server is required.
 
 ## First launch
 
-No example phone or firmware result is preloaded. On a Samsung device, the app prefills its model when Android provides a usable value. Enter the active CSC yourself; the app does not guess it from your country. On other devices, choose a Samsung model manually. Your last chosen model/CSC and explicit theme preference are retained.
+No example phone or firmware result is preloaded. On a Samsung device, the app prefills its model when Android provides a usable value. Enter the active CSC yourself; the app does not guess it from your country. On other devices, choose a Samsung model manually. Your last chosen model/CSC, theme preference, and language preference are retained.
 
 ## Current limitations
 
@@ -34,7 +35,7 @@ An older test or beta entry is labelled **Older build found** when published dat
 
 A test-list entry does not prove public beta enrollment, an available download or a rollout date. Empty latest fields and hidden names remain explicit. Known released builds do not become the test headline. First-observed dates belong to this installation rather than Samsung's worldwide history.
 
-Glass blur is available on Android 12+; older versions use a tinted surface. Android controls the actual timing of background checks. Physical-phone frame-rate, battery and background-timing checks remain separate from automated layout validation. The interface is English-only.
+Glass blur is available on Android 12+; older versions use a tinted surface. Android controls the actual timing of background checks. Physical-phone frame-rate, battery and background-timing checks remain separate from automated layout validation.
 
 ## Build and test
 

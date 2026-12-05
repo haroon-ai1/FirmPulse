@@ -39,13 +39,14 @@ class WatchJob : JobService() {
     override fun onDestroy() { task?.cancel(true);worker.shutdownNow();super.onDestroy() }
     private fun notifyChange(key: String) {
         if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED) return
+        val strings=PulseLocale.wrap(this)
         val manager=getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel("firmware_changes","Firmware changes",NotificationManager.IMPORTANCE_DEFAULT))
+        manager.createNotificationChannel(NotificationChannel("firmware_changes",strings.getString(R.string.notification_channel_name),NotificationManager.IMPORTANCE_DEFAULT))
         val open=Intent(this,MainActivity::class.java).putExtra("device",key).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val pending=PendingIntent.getActivity(this,key.hashCode(),open,PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         manager.notify(key.hashCode(),Notification.Builder(this,"firmware_changes")
-            .setSmallIcon(R.drawable.ic_notification).setContentTitle("Samsung's firmware list changed")
-            .setContentText(key.replace(":"," / ")+" · Open FirmPulse for details")
+            .setSmallIcon(R.drawable.ic_notification).setContentTitle(strings.getString(R.string.notification_title))
+            .setContentText(strings.getString(R.string.notification_body,key.replace(":"," / ")))
             .setContentIntent(pending).setAutoCancel(true).build())
     }
     companion object {
